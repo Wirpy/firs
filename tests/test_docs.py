@@ -2,9 +2,12 @@
 
 import re
 import unittest
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from PIL import Image
 
 DOCS = Path("docs").resolve()
 
@@ -67,6 +70,20 @@ class ManualTests(unittest.TestCase):
         self.assertTrue({"lumber", "timber"} <= set(self.pages[DOCS / "html/cargos.html"].ids))
         self.assertIn("<code>CC_", reference.text)
         self.assertNotRegex(reference.text, r'<td class="text">\s*</td>')
+
+    def test_industry_previews(self):
+        directory = DOCS / "html/static/img/industries"
+        page = self.pages[DOCS / "html/industries.html"]
+        self.assertCountEqual(page.entries, [p.stem for p in directory.glob("*.png")])
+        for entry in page.entries:
+            with self.subTest(industry=entry):
+                path = directory / (entry + ".png")
+                version = sha256(path.read_bytes()).hexdigest()[:12]
+                self.assertIn(f"static/img/industries/{entry}.png?v={version}", page.links)
+                with Image.open(path) as image:
+                    alpha = image.convert("RGBA").getchannel("A")
+                    self.assertEqual(alpha.getextrema(), (0, 255))
+                    self.assertEqual(alpha.getbbox(), (0, 0, image.width, image.height))
 
     def test_visible_economies(self):
         expected = ["extreme_classic", "steel_city", "tropical_paradise"]

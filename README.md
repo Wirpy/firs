@@ -49,6 +49,21 @@ If [AXISmanual](https://github.com/EmperorJake/AXISmanual) is checked out beside
 
 Use `make MANUAL_DIR=` to skip copying, or set `MANUAL_DIR` in `Makefile.local` to point to a different checkout. `make check-docs` always runs locally.
 
+### Industry previews
+
+The [preview renderer](src/industry_preview.py) builds a transparent PNG for each registered industry from its first layout, using flat land, the latest completed buildings and animation frame zero. Edit the industry definition or sprite sheet and run `make html_docs` to regenerate the previews. The industry directory and economy cards share the same images.
+
+Base-game graphics come from [OpenGFX2 Classic 0.9](https://github.com/OpenTTD/OpenGFX2/releases/tag/0.9) by the OpenGFX2 contributors (GPL v2). The required sprites and drawing offsets are included in `src/graphics/opengfx2.png` and `opengfx2.json`. Normal builds work offline.
+
+If a layout introduces a new base sprite, extract `ogfx21_base_8.grf` from the Classic release or build it from the [OpenGFX2 source](https://github.com/OpenTTD/OpenGFX2/tree/0.9). From the AXIS root, run the following commands and include both updated files in your changes.
+
+```sh
+python3 bin/import-opengfx2 /path/to/ogfx21_base_8.grf
+make check-docs
+```
+
+### Translations
+
 Translations are welcome. Compare your language file in [src/lang](src/lang) with [english.lng](src/lang/english.lng) and keep the string identifiers and formatting codes intact.
 
 ## 4.0 Developer notices

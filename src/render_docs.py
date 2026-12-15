@@ -19,6 +19,7 @@ import utils as utils
 import global_constants as global_constants
 from polar_fox import git_info
 import firs
+from industry_preview import render_previews
 from incompatible_grfs import incompatible_grfs
 
 docs_src = os.path.join(currentdir, "src", "docs_templates")
@@ -79,9 +80,6 @@ class DocHelper(object):
     def __init__(self):
         self.cargo_name_counts = Counter(self.get_cargo_name(c) for c in registered_cargos)
 
-    def has_image(self, industry):
-        return (Path(images_dir_dst) / "industries" / (industry.id + ".png")).is_file()
-
     def economy_image(self, economy):
         examples = {
             "BASIC_TEMPERATE": "oil_refinery",
@@ -89,8 +87,8 @@ class DocHelper(object):
             "BASIC_TROPIC": "fruit_plantation",
         }
         for industry in economy_schemas[economy]["enabled_industries"]:
-            if industry.id == examples.get(economy.id) and self.has_image(industry):
-                return industry.id
+            if industry.id == examples.get(economy.id):
+                return metadata["previews"][industry.id]
         return None
 
     def is_complete(self, economy):
@@ -358,6 +356,10 @@ def main():
             "enabled_cargos": enabled_cargos,
             "enabled_industries": enabled_industries,
         }
+
+    metadata["previews"] = render_previews(
+        registered_industries, Path(images_dir_dst) / "industries"
+    )
 
     # copy the cargo icons to an oversized image so they're legible
     cargo_icons_src = os.path.join(

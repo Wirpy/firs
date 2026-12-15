@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Refresh the manual's sprite atlas from OpenGFX2 Classic's ogfx21_base_8.grf."""
+
+import struct
+import sys
+from pathlib import Path
+
+from PIL import Image
+from nml import palette
+
+sys.path.insert(0, "src")
+import firs
+from industry_preview import BASE, layers
+
+
+def unpack(data, size):
+    """Expand GRF literal runs and back references."""
+    pixels = bytearray()
+    i = 0
+    while len(pixels) < size:
+        code = data[i]
+        i += 1
+        if code < 128:
+            length = code or 128
+            pixels.extend(data[i:i + length])
+            i += length
+        else:
+            distance = (code & 7) * 256 + data[i]
+            i += 1
+            for _ in range(32 - (code >> 3)):
+                pixels.append(pixels[-distance])
+    if len(pixels) != size:
+        raise ValueError("Unexpected sprite length")
+    return pixels
+
+
+def decode(data):
+    """Read a small, normal-zoom, 8-bit sprite, including sparse rows."""
+    flags, zoom, h, w, dx, dy = struct.unpack_from("<BBHHhh", data)
+    if w > 256 or w * h >= 65536:
+        raise ValueError("Large sprites are not supported")
+    if flags & 8:
+        size, = struct.unpack_from("<I", data, 10)
+        runs = unpack(data[14:], size)
+        pixels = bytearray(w * h)
+        for y in range(h):
+            offset, = struct.unpack_from("<H", runs, 2 * y)
+            while True:
+                count, x = runs[offset:offset + 2]
+                length = count & 127
+                start = y * w + x
+                pixels[start:start + length] = runs[offset + 2:offset + 2 + length]
+                offset += 2 + length
+                if count & 128:
+                    break
+    else:
+        pixels = unpack(data[10:], w * h)
+    return Image.frombytes("L", (w, h), bytes(pixels)), dx, dy
+
+
+def read_sprites(data, needed):
+    if not data.startswith(b"\x00\x00GRF\x82\r\n\x1a\n") or data[14] != 0:
+        raise ValueError("Expected a GRF v2 file with uncompressed data section")
+    # Base set sprite numbers index the references in the data section.
+    references = {}
+    pos = 15
+    number = 0
+    while (size := int.from_bytes(data[pos:pos + 4], "little")):
+        if number in needed:
+            if data[pos + 4] != 0xfd:
+                raise ValueError(f"Expected a sprite reference at {number}")
+            key, = struct.unpack_from("<I", data, pos + 5)
+            references[number] = key
+        pos += size + 5
+        number += 1
+
+    sprites = {}
+    keys = set(references.values())
+    pos += 4
+    while (key := int.from_bytes(data[pos:pos + 4], "little")):
+        size, flags, zoom = struct.unpack_from("<IBB", data, pos + 4)
+        if key in keys and zoom == 0 and flags & 7 == 4:
+            sprites[key] = decode(data[pos + 8:pos + 8 + size])
+        pos += 8 + size
+    return {number: sprites[references[number]] for number in sorted(needed)}
+
+
+def main(path):
+    needed = {source for industry in firs.registered_industries
+              for _, _, source in layers(industry) if isinstance(source, int)}
+    sprites = read_sprites(path.read_bytes(), needed)
+    width = max(image.width for image, _, _ in sprites.values())
+    height = max(image.height for image, _, _ in sprites.values())
+    atlas = Image.new("L", (8 * width, ((len(sprites) + 7) // 8) * height))
+    records = []
+    for index, (number, (image, dx, dy)) in enumerate(sprites.items()):
+        x, y = (index % 8) * width, (index // 8) * height
+        atlas.paste(image, (x, y))
+        records.append(f'  "{number}": {[x, y, image.width, image.height, dx, dy]}')
+    atlas.putpalette(palette.palette_data[0])
+    atlas.save(BASE.with_suffix(".png"), transparency=0)
+    BASE.with_suffix(".json").write_text("{\n" + ",\n".join(records) + "\n}\n")
+    print(f"Imported {len(sprites)} OpenGFX2 sprites")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

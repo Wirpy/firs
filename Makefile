@@ -80,7 +80,9 @@ $(LANG_DIR): $(shell $(FIND_FILES) --ext=.py --ext=.pynml --ext=.lng src)
 	$(_V) $(PYTHON3) src/render_lang.py $(ARGS)
 
 $(HTML_DOCS): $(shell $(FIND_FILES) --ext=.py --ext=.pynml --ext=.lng src) \
-              $(shell $(FIND_FILES) src/docs_templates) src/graphics/other/cargoicons.png license.pt
+              $(shell $(FIND_FILES) src/docs_templates) src/graphics/other/cargoicons.png license.pt \
+              $(wildcard src/graphics/industries/*.png) src/graphics/other/ground_tiles.png \
+              src/graphics/opengfx2.png src/graphics/opengfx2.json
 	$(_V) $(PYTHON3) src/render_docs.py $(ARGS)
 
 $(NML_FILE): $(shell $(FIND_FILES) --ext=.py --ext=.pynml src)

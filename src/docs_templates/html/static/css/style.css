@@ -207,7 +207,7 @@ main ol li::before {
         #0c1822;
     border-bottom: 1px solid rgba(var(--tint), .25);
 }
-.scene img { height: 98%; width: auto; max-width: 120%; object-fit: contain; }
+.scene img { height: 94%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; }
 .overview { padding: 19px 22px 23px; }
 .overview h3 { font-size: 25px; margin: 0; display: flex; align-items: center; justify-content: space-between; }
 .overview svg { color: rgb(var(--tint)); stroke-width: 2.2; }
@@ -242,7 +242,7 @@ select { max-width: 100%; padding: 8px 12px; color: var(--ink); background: var(
 .entry-title span { vertical-align: middle; image-rendering: pixelated; }
 .row[id] p { font-size: 15px; }
 .row[id] .counts { overflow-wrap: anywhere; text-transform: none; }
-.row[id] .img-responsive { background: radial-gradient(ellipse at center, #203746, transparent 70%); }
+.row[id] .img-responsive { margin-inline: auto; background: radial-gradient(ellipse at center, #203746, transparent 70%); }
 .muted { color: var(--muted); }
 .back-link { display: block; width: fit-content; margin-left: auto; color: var(--muted); font-size: 14px; }
 .economies .row[id] > div:last-child { line-height: 1.85; }
