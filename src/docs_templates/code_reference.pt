@@ -1,9 +1,8 @@
 <tal:page_with_sidebar_template metal:use-macro="load: main_template.pt">
 <div metal:fill-slot='body'>
     <div class="page-header text-center">
-        <h2>Code Reference</h2>
+        <h1>Code reference</h1>
         <ul class="list-inline">
-            <li class="nav-header">Code Reference</li>
             <li><a href="#source">Obtaining Source</a></li>
             <li><a href="#compiling">Compiling</a></li>
             <li><a href="#cargos">Cargos (${len(registered_cargos)})</a></li>
@@ -13,51 +12,37 @@
     </div>
     <div id="source">
         <h3>Obtaining Source</h3>
-        <p>Source checkout available from <a href="${metadata['repo_url']}">the FIRS Repo on GitHub</a>.</p>
-        <p>FIRS is licensed under <a href="http://www.gnu.org/licenses/gpl-2.0.html">GPL(v2)</a>.</p>
+        <p>Clone the <a href="${metadata['repo_url']}">AXIS repository</a> with Git, including its tags and full history. The build uses the revision count for the NewGRF version. See the <a href="../license.txt">GPL v2 licence</a>.</p>
     </div>
-    <br />
-    <hr />
 
     <div id="compiling">
         <h3>Compiling</h3>
-        <p>
-           FIRS source includes a makefile for convenient building.
-           This requires '<a href="https://en.wikipedia.org/wiki/Make_(software)">Make</a>',
-           typically provided by the ports tree on Linux / Unix, <a href="http://www.mingw.org/wiki/msys">MSYS</a>  on Windows
-           and <a href="https://developer.apple.com/xcode/">Xcode</a> on macOS.
-        </p>
-        <p>Other dependencies include:</p>
-        <ul>
-            <li><a href="https://www.python.org/">Python 3.8+</a></li>
-            <li><a href="https://newgrf-specs.tt-wiki.net/wiki/NML:Getting_started">NML 0.5.0 or newer</a> (NewGRF compiler)</li>
-            <li><a href="http://chameleon.readthedocs.org/en/latest/">Chameleon</a> (Template engine)</li>
-            <li><a href="https://pypi.python.org/pypi/Markdown">Markdown</a> (Markdown text format parser)</li>
-            <li><a href="http://www.graphviz.org">Graphviz</a> (optional, used to generate cargo flow charts in html docs)</li>
-        </ul>
+        <p>Use Git, GNU Make and Python 3. The following commands run from the repository root in a POSIX shell. If you already have a working virtual environment, activate it and run <code>make</code>.</p>
+        <pre>python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install Chameleon Markdown Pillow nml
+make</pre>
+        <p>The default target builds <code>generated/axis.grf</code> and the manual. Open <a href="../index.html"><code>docs/index.html</code></a> to read it. Use <code>make html_docs</code> to build only the manual. The renderer replaces <code>docs/</code>, so edit <code>src/docs_templates/</code> and <code>src/render_docs.py</code> for lasting changes.</p>
+        <p>If you have a sibling <a href="https://github.com/EmperorJake/AXISmanual">AXISmanual checkout</a>, <code>make</code>, <code>make grf</code> and <code>make html_docs</code> use <code>rsync</code> to update matching files there. You control commits and pushes. Use <code>make MANUAL_DIR=</code> for a local build or <code>make check-docs</code> to test the manual without copying it.</p>
     </div>
-    <br />
     <hr />
 
     <div id="cargos">
-        <h3>Cargos (${len(registered_cargos)}) <small>Code Reference</small></h3>
-        <p>
-            Don't rely on the classes for detailed vehicle support, they might change with no warning.  Use labels instead.
-            <a href="http://newgrf-specs.tt-wiki.net/wiki/NML:Cargos#Cargo_IDs">&#187; NML Reference for NewGRF cargos</a>
-        </p>
-        <p><small>* Price Factor is a base value, will be automatically adjusted per economy to ensure no prices overlap.</small></p>
-        <p><small>** Town growth effects: apart from TOWNGROWTH_PASSENGERS and TOWNGROWTH_MAIL, FIRS does not set any town growth effects; this has the intended effect of disabling food / water requirements for towns in desert and above snowline.</small></p>
-        <table class="table table-striped tablesorter firs-table">
+        <h3>Cargos (${len(registered_cargos)})</h3>
+        <p>Use the four-character label for vehicle compatibility. The source ID identifies a particular definition. Different economies can use the same label with different source IDs.</p>
+        <p>Classes are the identifiers in each cargo’s bitmask. Price factors are base values before adjustments for overlapping prices. The town growth column shows the effect assigned by AXIS. For example, Vehicles use <code>TOWNGROWTH_WATER</code>.</p>
+        <div class="table-responsive">
+        <table class="table table-striped tablesorter axis-table">
             <thead>
                 <tr>
                     <th>Name</th>
-                    <th>NML Identifier</th>
+                    <th>Source ID</th>
                     <th>Label</th>
                     <th>Icon</th>
                     <th class="number">Weight</th>
-                    <th nowrap="true" class="number">Price Factor*</th>
+                    <th nowrap="true" class="number">Price Factor</th>
                     <th class="text">Cargo Classes</th>
-                    <th class="text">Town Growth Effect**</th><!--! request by Zuu, don't just delete this because it's boring -->
+                    <th class="text">Town Growth Effect</th>
                 </tr>
             </thead>
             <tbody>
@@ -79,25 +64,28 @@
                             </td>
                             <td class="number">${cargo.weight}</td>
                             <td class="number">${cargo.price_factor}</td>
-                            <td class="text">${doc_helper.pretty_print_cargo_classes(cargo)}</td>
+                            <td class="text"><tal:classes repeat="name doc_helper.cargo_class_names(cargo)"><code>${name}</code> </tal:classes></td>
                             <td class="text">${cargo.town_growth_effect}</td>
                         </tr>
                     </tal:cargo>
                 </tal:cargos>
             </tbody>
         </table>
+        </div>
     </div>
     <br />
     <hr />
     <br />
 
     <div id="industries">
-        <h3>Industries (${len(registered_industries)}) <small>Code Reference</small></h3>
-        <p class="pull-right"><a href="http://newgrf-specs.tt-wiki.net/wiki/IndustryDefaultProps">&#187; Reference for NewGRF industry IDs</a></p>
-        <table class="table table-striped tablesorter firs-table">
+        <h3>Industries (${len(registered_industries)})</h3>
+        <p>IDs are local to AXIS. Year 0 means no start date restriction. The last column is the pollution and squalor factor in the industry definition.</p>
+        <div class="table-responsive">
+        <table class="table table-striped tablesorter axis-table">
             <thead>
                 <tr>
                     <th>Name</th>
+                    <th>Source ID</th>
                     <th nowrap="true" class="number">ID <span class="muted">(decimal)</span></th>
                     <th nowrap="true" class="number">Available From</th>
                     <th nowrap="true" class="number">Map Colour</th>
@@ -112,7 +100,8 @@
                             <td>
                                 <a href="industries.html#${industry.id}">${' / '.join(doc_helper.get_industry_all_names(industry))}</a>
                             </td>
-                            <td class="number">${global_constants.industry_numeric_ids[industry.id]}</td>
+                            <td>${industry.id}</td>
+                            <td class="number">${industry.numeric_id}</td>
                             <td class="number">${industry.get_intro_year(None)}</td>
                             <td class="number">
                                 ${industry.get_property('map_colour', None)}
@@ -133,25 +122,27 @@
                 </tal:industries>
             </tbody>
         </table>
+        </div>
     </div>
     <br />
     <hr />
     <br />
 
     <div id="incompatible-grfs">
-        <h3>Incompatible NewGRFs (${len(incompatible_grfs)}) <small>Code Reference</small></h3>
-        <table class="table table-striped tablesorter firs-table">
+        <h3>Incompatible NewGRFs (${len(incompatible_grfs)})</h3>
+        <div class="table-responsive">
+        <table class="table table-striped tablesorter axis-table">
             <thead>
                 <tr>
                     <th>Name</th>
-                    <th>GRFID</th>
+                    <th>GRFID (NML literal)</th>
                 </tr>
             </thead>
             <tbody>
                 <tal:incompatible repeat="incompatible_grf incompatible_grfs">
                     <tr>
                         <td>
-                            ${incompatible_grf.grfname}
+                            ${doc_helper.incompatible_name(incompatible_grf)}
                         </td>
                         <td>
                             ${incompatible_grf.grfid}
@@ -160,6 +151,7 @@
                 </tal:incompatible>
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 </tal:page_with_sidebar_template>

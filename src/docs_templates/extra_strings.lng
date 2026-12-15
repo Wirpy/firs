@@ -32,13 +32,27 @@ TTD_STR_CARGO_PLURAL_PASSENGERS                     :Passengers
 TTD_STR_CARGO_PLURAL_RUBBER                         :Rubber
 TTD_STR_CARGO_PLURAL_SUGAR                          :Sugar
 
-ECONOMY_INFO_FIRS                                   :Complex economy with many industries and cargos.
-# went back and forth a while on exact inspiration for Arctic Basic, but stick with it now eh?
-ECONOMY_INFO_BASIC_ARCTIC                           :Simple economy. Inspired by Finland, Northern Canada and Northern Siberia. Best used with Sub-Arctic climate.
-ECONOMY_INFO_BASIC_TEMPERATE                        :Simple economy. Inspired by south-western UK. Best used with Temperate climate.
-ECONOMY_INFO_BASIC_TROPIC                           :Simple economy. Inspired by Argentina, Peru and Chile. Best used with Sub-Tropic climate.
-ECONOMY_INFO_IN_A_HOT_COUNTRY                           :Complex economy with many industries and cargos. Inspired by central-western Africa. Best used with Sub-Tropic climate.
-ECONOMY_INFO_STEELTOWN                              :Complex economy featuring iron, steel and heavy manufacturing industries.
+# Registered cargo definitions without a current in-game English string.
+STR_CARGO_NAME_AGGREGATES             :Aggregates
+STR_CARGO_NAME_CONCRETE_PRODUCTS      :Concrete Products
+STR_CARGO_NAME_CRANES_AND_HOISTS      :Cranes and Hoists
+STR_CARGO_NAME_HARDWARE               :Hardware
+STR_CARGO_NAME_LIFTING_EQUIPMENT      :Lifting Equipment
+STR_CARGO_NAME_PIPEWORK               :Pipework
+STR_CARGO_NAME_PUMPS_AND_VALVES       :Pumps and Valves
+STR_CARGO_NAME_STEEL_MERCHANT_BAR     :Steel Merchant Bar
+STR_CARGO_NAME_STEEL_PIPE             :Steel Pipe
+STR_CARGO_NAME_STEEL_TUBE             :Steel Tube
+STR_CARGO_NAME_STEEL_WIRE_ROPE        :Steel Wire Rope
+STR_CARGO_NAME_TYRE_CORD              :Tyre Cord
+STR_CARGO_NAME_WELDING_CONSUMABLES    :Welding Consumables
+
+ECONOMY_INFO_BASIC_TEMPERATE          :A broad mix of farming, mining and manufacturing. Start with a grain route or build a network that supplies vehicle factories.
+ECONOMY_INFO_STEELTOWN                :Follow iron ore and coal through steelmaking, then supply specialist factories with metal parts, chemicals and plastics.
+ECONOMY_INFO_BASIC_TROPIC             :Connect plantations, mines and food processors to manufacturers and ports. Designed for tropical and subtropical regions.
+ECONOMY_INFO_BASIC_ARCTIC             :An unfinished northern economy with forestry, paper production and mineral extraction.
+ECONOMY_INFO_BETTER_LIVING_THROUGH_CHEMISTRY :An unfinished industrial economy centred on chemicals, fertiliser and plastics.
+ECONOMY_INFO_IN_A_HOT_COUNTRY         :An unfinished tropical economy with coffee, cassava, maize and diamonds.
 
 # not all cargos need info, some are obvious (coal for example)
 CARGO_INFO_PASSENGERS                               :Available in all economies.  Produced and accepted by town buildings, and also a few industries.
@@ -49,7 +63,7 @@ CARGO_INFO_ALLOY_STEEL                              :Billets, blooms, ingots and
 CARGO_INFO_ALUMINIUM                                :Refined Aluminium metal, in coils, ingots, slabs etc.
 CARGO_INFO_AMMONIA                                  :Widely used industrial chemical. Transported as liquid or cryogenically as liquified compressed gas.
 CARGO_INFO_BASE_METALS                              :Non-ferrous metals, such as copper, nickel, zinc and lead.
-CARGO_INFO_BAUXITE                                  :Bauxite ore / alumina.
+CARGO_INFO_BAUXITE                                  :Ore used to produce aluminium.
 CARGO_INFO_BEANS                                    :Common beans, fava beans, soybeans and similar edible legumes.
 CARGO_INFO_BUILDING_MATERIALS                       :Cement, glass, metal components, wood products, pipes and similar construction materials.
 CARGO_INFO_CASSAVA                                  :Edible root crop, also known as manioc and yuca.
@@ -64,7 +78,7 @@ CARGO_INFO_COAL_TAR                                 :By-product from coke produc
 CARGO_INFO_COFFEE                                   :Raw or roasted coffee beans.
 CARGO_INFO_COKE                                     :Coal that has been heated in a coke oven, producing a fuel that is nearly pure carbon.
 CARGO_INFO_COPPER                                   :Refined Copper metal, in coils, ingots etc.
-CARGO_INFO_DIAMONDS                                 :Are forever, etc.
+CARGO_INFO_DIAMONDS                                 :Precious stones from diamond mines.
 CARGO_INFO_EDIBLE_OIL                               :Oil for cooking and consumption.
 CARGO_INFO_ELECTRICAL_PARTS                         :Electrical and electronic components, motors, controllers, switchgear, lights etc.
 CARGO_INFO_ENGINEERING_SUPPLIES                     :Machinery, fuel, parts, wood products, pipes, explosives and other supplies for mines and similar industries.
@@ -73,6 +87,7 @@ CARGO_INFO_FERROCHROME                              :Used in stainless steel pro
 CARGO_INFO_GRAIN                                    :Wheat, barley etc.
 CARGO_INFO_EXPLOSIVES                               :Civil explosives for mining, construction etc.
 CARGO_INFO_LIVESTOCK                                :Mostly cows, pigs and sheep for meat production.  Other animals may also be eaten.
+CARGO_INFO_TIMBER                                   :Processed wood products from a sawmill.
 CARGO_INFO_LUMBER                                   :Processed wood products from a sawmill.
 CARGO_INFO_KAOLIN                                   :Industrial mineral, also known as China Clay, used primarily in paper and plastics production.
 CARGO_INFO_MANGANESE                                :Manganese ore, used primarily in steel production.

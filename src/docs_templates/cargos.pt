@@ -1,40 +1,33 @@
 <tal:page_with_sidebar_template metal:use-macro="load: main_template.pt">
 
 <div metal:fill-slot='body'>
-    <div class="page-header">
+    <div class="page-header" id="directory">
         <div class="row">
             <div class="col-xs-12 col-sm-5">
-                <h2>Cargos (${len(registered_cargos)})</h2>
+                <h1>Cargos (${len(registered_cargos)})</h1>
             </div>
             <div class="col-xs-12 col-sm-7">
                 <div class="text-right" style="margin-top:22px;">
-                    <script type="text/javascript">
-                        <!--
-                        function MM_jumpMenu(targ,selObj,restore){ //v3.0
-                        eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
-                        if (restore) selObj.selectedIndex=0;
-                        }
-                        //-->
-                    </script>
                     <label for="jumpmenu">Jump to cargo:</label>
-                    <select id="jumpmenu" name="jumpmenu" onchange="MM_jumpMenu('parent',this,1)">
+                    <select id="jumpmenu" name="jumpmenu" onchange="location.hash = this.value">
                         <option value="#">Choose cargo...</option>
                         <tal:cargos repeat="item doc_helper.get_registered_cargo_sorted_by_name()">
                             <tal:cargo define="name item[0]; cargo item[1]">
-                                <option value="#${cargo.id}">${doc_helper.get_cargo_name(cargo)}</option>
+                                <option value="#${cargo.id}">${doc_helper.cargo_heading(cargo)}</option>
                             </tal:cargo>
                         </tal:cargos>
                     </select>
                 </div>
             </div>
         </div>
+        <p>Includes all registered definitions. Entries outside the current economies are marked as unused. A dash means no industry is listed. Town buildings may also accept deliveries.</p>
     </div>
     <br />
     <tal:cargos repeat="item doc_helper.get_registered_cargo_sorted_by_name()">
         <tal:cargo define="name item[0]; cargo item[1]">
             <div class="row" id="${cargo.id}">
                 <div class="col-xs-12 col-sm-4">
-                    <h3 class="firs-title-with-anchor">
+                    <h3 class="entry-title">
                         <a href="#${cargo.id}">
                             <span style="display:inline-block;
                                          width:20px;
@@ -42,16 +35,17 @@
                                          margin-right: 7px;
                                          background-image:url('static/img/cargoicons.png');
                                          background-position:-${20 + 40 * cargo.icon_indices[0]}px -${20 + 40 * cargo.icon_indices[1]}px;">
-                            </span>${doc_helper.get_cargo_name(cargo)}
+                            </span>${doc_helper.cargo_heading(cargo)}
                         </a>
                     </h3>
-                    <p class="lead">${doc_helper.get_cargo_extra_info(cargo)}</p>
-                    <tal:unused condition="doc_helper.cargo_is_unused_in_any_economy(cargo) and cargo.id != 'mail'">
-                        <p>This cargo is currently unused in FIRS</p>
+                    <p class="counts"><code>${cargo.cargo_label}</code> · ${cargo.id}</p>
+                    <p>${doc_helper.get_cargo_extra_info(cargo)}</p>
+                    <tal:unused condition="not cargo.economy_variations">
+                        <p>Unused in all current economies.</p>
                     </tal:unused>
                 </div>
                 <div class="col-xs-12 col-sm-8">
-                    <table class="table table-striped table-condensed">
+                    <table tal:condition="cargo.economy_variations" class="table table-striped table-condensed">
                         <thead>
                             <tr>
                                 <th>
@@ -69,14 +63,18 @@
                                             ${doc_helper.get_economy_name(economy)}
                                         </a>
                                     </th>
-                                    <td>
-                                        <tal:produced_by repeat="produced_by doc_helper.industries_producing_cargo(cargo, economy)">
-                                            <a href="industries.html#${produced_by.id}">${' / '.join(doc_helper.get_industry_all_names(produced_by))}${(',', '')[repeat.produced_by.end]}</a>
+                                    <td tal:define="producers doc_helper.industries_producing_cargo(cargo, economy)">
+                                        <span tal:condition="cargo.id in ('passengers', 'mail')">Town buildings${"," if producers else ""}</span>
+                                        <span tal:condition="cargo.id not in ('passengers', 'mail') and not producers">—</span>
+                                        <tal:produced_by repeat="produced_by producers">
+                                            <a href="industries.html#${produced_by.id}">${doc_helper.get_industry_name(produced_by, economy)}${(',', '')[repeat.produced_by.end]}</a>
                                         </tal:produced_by>
                                     </td>
-                                    <td>
-                                        <tal:accepting_industries repeat="accepted_by doc_helper.industries_accepting_cargo(cargo, economy)">
-                                            <a href="industries.html#${accepted_by.id}">${' / '.join(doc_helper.get_industry_all_names(accepted_by))}${(',', '')[repeat.accepted_by.end]}</a>
+                                    <td tal:define="consumers doc_helper.industries_accepting_cargo(cargo, economy)">
+                                        <span tal:condition="cargo.id in ('passengers', 'mail')">Town buildings${"," if consumers else ""}</span>
+                                        <span tal:condition="cargo.id not in ('passengers', 'mail') and not consumers">—</span>
+                                        <tal:accepting_industries repeat="accepted_by consumers">
+                                            <a href="industries.html#${accepted_by.id}">${doc_helper.get_industry_name(accepted_by, economy)}${(',', '')[repeat.accepted_by.end]}</a>
                                         </tal:accepting_industries>
                                     </td>
                                 </tr>
@@ -85,9 +83,8 @@
                     </table>
                 </div>
             </div>
-            <br />
+            <a class="back-link" href="#directory">Back to cargos ↑</a>
             <hr />
-            <br />
         </tal:cargo>
     </tal:cargos>
 </div>

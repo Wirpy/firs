@@ -43,17 +43,14 @@ ZIP_FILE = $(PROJECT_VERSIONED_NAME).zip
 MD5_FILE = $(PROJECT_NAME).check.md5
 
 HTML_DOCS = docs
+MANUAL_DIR ?= ../AXISmanual
 
 SOURCE_NAME = $(PROJECT_VERSIONED_NAME)-source
 BUNDLE_DIR = bundle_dir
 
-# graphviz tools
-GVPR ?= $(shell which gvpr)
-DOT  ?= $(shell which dot)
-
 # Build rules
-.PHONY: default graphics lang nml grf tar bundle_tar bundle_zip bundle_src clean
-default: html_docs grf
+.PHONY: default html_docs check-docs graphics lang nml grf tar bundle_tar bundle_zip bundle_src clean
+default: grf
 # bundle needs to clean first to ensure we don't use outdated/cached version info
 bundle_tar: clean tar
 bundle_zip: $(ZIP_FILE)
@@ -63,6 +60,18 @@ nml: $(NML_FILE)
 grf: $(GRF_FILE)
 tar: $(TAR_FILE)
 html_docs: $(HTML_DOCS)
+# The GRF already depends on the manual. Copy only after the requested build
+# succeeds, even if the outputs were up to date but the checkout changed.
+grf html_docs:
+	$(_V) if test -n "$(MANUAL_DIR)" && test -e "$(MANUAL_DIR)/.git"; then \
+		echo "[DOCS] Updating $(MANUAL_DIR)"; \
+		rsync -rc --exclude=.git "$(HTML_DOCS)/" "$(MANUAL_DIR)/"; \
+	else \
+		echo "[DOCS] No manual checkout selected, keeping local docs only"; \
+	fi
+
+check-docs: $(HTML_DOCS)
+	$(_V) $(PYTHON3) tests/test_docs.py
 
 # remove the @ for more verbose output (@ suppresses command output)
 _V ?= @
@@ -70,17 +79,9 @@ _V ?= @
 $(LANG_DIR): $(shell $(FIND_FILES) --ext=.py --ext=.pynml --ext=.lng src)
 	$(_V) $(PYTHON3) src/render_lang.py $(ARGS)
 
-$(HTML_DOCS): $(shell $(FIND_FILES) --ext=.py --ext=.pynml --ext=.pt --ext=.lng src)
+$(HTML_DOCS): $(shell $(FIND_FILES) --ext=.py --ext=.pynml --ext=.lng src) \
+              $(shell $(FIND_FILES) src/docs_templates) src/graphics/other/cargoicons.png license.pt
 	$(_V) $(PYTHON3) src/render_docs.py $(ARGS)
-# Insane trick to check whether both DOT and GVPR are not empty.
-# GRAPHVIZ DOCS NERFED OFF TO MAKE AXIS COMPILE WORK
-# ifeq ($(DOT)$(GVPR),$(GVPR)$(DOT))
-	# echo "[HTML DOCS] graphviz not found, skipping cargo flow graphs"
-# else
-	# mkdir docs/html/static/img/cargoflow
-	# $(GVPR) 'BEG_G { fname = sprintf("docs/html/%s.dot", $$G.name); writeG($$G, fname) }' docs/cargoflow.dotall
-	# cd docs/html; $(DOT) -Tsvg -O *.dot
-# endif
 
 $(NML_FILE): $(shell $(FIND_FILES) --ext=.py --ext=.pynml src)
 	$(_V) $(PYTHON3) src/render_nml.py $(ARGS)

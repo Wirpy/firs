@@ -1,6 +1,8 @@
 print("[RENDER DOCS] render docs")
 
-import codecs  # used for writing files - more unicode friendly than standard open() module
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 import shutil
 import sys
@@ -30,7 +32,6 @@ shutil.copy(os.path.join(docs_src, "index.html"), docs_output_path)
 static_dir_src = os.path.join(docs_src, "html", "static")
 static_dir_dst = os.path.join(docs_output_path, "html", "static")
 shutil.copytree(static_dir_src, static_dir_dst)
-shutil.copy(os.path.join(docs_src, "index.html"), docs_output_path)
 # we'll be processing some extra images and saving them into the img dir
 images_dir_dst = os.path.join(static_dir_dst, "img")
 
@@ -46,8 +47,20 @@ makefile_args = utils.get_makefile_args(sys)
 # get the strings from base lang file so they can be used in docs
 base_lang_strings = utils.parse_base_lang()
 
-metadata = {}
-metadata.update(global_constants.metadata)
+# Documentation links are independent of the metadata compiled into the game.
+metadata = {
+    "css_version": sha256((Path(static_dir_dst) / "css/style.css").read_bytes()).hexdigest()[:12],
+    "repo_url": "https://github.com/EmperorJake/AXIS",
+    "pages": {
+        "get_started": "Get started",
+        "economies": "Economies",
+        "cargos": "Cargos",
+        "industries": "Industries",
+        "code_reference": "Code reference",
+        "changelog": "Changelog",
+        "translations": "Translations",
+    },
+}
 
 # default sort for docs is by id
 registered_cargos = sorted(
@@ -63,10 +76,25 @@ palette = utils.dos_palette_to_rgb()
 
 
 class DocHelper(object):
-    # dirty class to help do some doc formatting
+    def __init__(self):
+        self.cargo_name_counts = Counter(self.get_cargo_name(c) for c in registered_cargos)
+
+    def has_image(self, industry):
+        return (Path(images_dir_dst) / "industries" / (industry.id + ".png")).is_file()
+
+    def banner_industries(self):
+        featured = {"blast_furnace", "farm", "fishing_harbour", "oil_refinery", "port"}
+        return [i for i in registered_industries if i.id in featured and self.has_image(i)]
+
+    def is_complete(self, economy):
+        return not self.get_economy_name(economy).startswith("INCOMPLETE ")
+
+    def is_active_industry(self, industry):
+        return any(not self.industry_is_unused(industry, e) for e in registered_economies)
+
     def get_economy_name(self, economy):
         string_id = "STR_PARAM_VALUE_ECONOMIES_" + economy.id
-        name_string = base_lang_strings.get(string_id, "NO_NAME " + economy.id)
+        name_string = base_lang_strings[string_id]
         return name_string.split(" Economy")[
             0
         ]  # name strings contain 'economy', I don't want that in docs
@@ -79,49 +107,27 @@ class DocHelper(object):
         # cargos don't store the name directly as a python attr, but in lang - so look it up in base_lang using string id
         name = cargo.type_name
         string_id = utils.unwrap_nml_string_declaration(name)
-        return base_lang_strings.get(string_id, "NO NAME " + str(name) + " " + cargo.id)
+        return base_lang_strings[string_id]
 
-    def pretty_print_cargo_classes(self, cargo):
-        result = []
-        pretty_names = {
-            "CC_ARMOURED": "Armoured",
-            "CC_BULK": "Bulk (uncountable)",
-            "CC_COVERED": "Covered (weather protected)",
-            "CC_EXPRESS": "Express",
-            "CC_HAZARDOUS": "Hazardous",
-            "CC_LIQUID": "Liquid",
-            "CC_MAIL": "Mail",
-            "CC_NON_POURABLE": "Not Pourable",
-            "CC_OVERSIZED": "Oversized",
-            "CC_PASSENGERS": "Passengers",
-            "CC_PIECE_GOODS": "Piece Goods (countable)",
-            "CC_POWDERIZED": "Powderized",
-            "CC_REFRIGERATED": "Refrigerated",
-        }
-        cargo_classes_as_literal = cargo.cargo_classes[8:-1]
-        cargo_classes = [i.strip() for i in cargo_classes_as_literal.split(",")]
-        for cargo_class in cargo_classes:
-            if cargo_class not in pretty_names:
-                utils.echo_message(
-                    "cargo class "
-                    + cargo_class
-                    + " is not pretty-printable (used in cargo "
-                    + cargo.id
-                    + ")"
-                )
-            else:
-                result.append(pretty_names[cargo_class])
-        return ", ".join(result)
+    def cargo_heading(self, cargo):
+        name = self.get_cargo_name(cargo)
+        # Timber has two definitions used by different economies.
+        return f"{name} ({cargo.id})" if self.cargo_name_counts[name] > 1 else name
+
+    def cargo_class_names(self, cargo):
+        # Show the actual identifiers, including new FRAX classes.
+        classes = cargo.cargo_classes.partition("(")[2].rstrip(")")
+        return [name.strip() for name in classes.split(",")]
+
+    def incompatible_name(self, grf):
+        # Retain the IDs of incompatible predecessor versions in the reference.
+        return grf.grfname.replace("FIRS v", "Industry Replacement Set v")
 
     def get_industry_name(self, industry, economy=None):
         # industries don't store the name directly as a python attr, but in lang - so look it up in base_lang using string id
         name = industry.get_property("name", economy)
         string_id = utils.unwrap_nml_string_declaration(name)
-        if string_id not in base_lang_strings:
-            utils.echo_message("Warning: string " + string_id + " missing for docs")
-        return base_lang_strings.get(
-            string_id, "NO NAME " + str(name) + " " + industry.id
-        )
+        return base_lang_strings[string_id]
 
     def get_industry_all_name_strings(self, industry):
         # names can vary in each economy
@@ -133,14 +139,7 @@ class DocHelper(object):
 
     def get_industry_all_names(self, industry):
         # names can vary in each economy
-        result = []
-        for name_string in self.get_industry_all_name_strings(industry):
-            result.append(
-                base_lang_strings.get(
-                    name_string, "NO NAME " + name_string + " " + industry.id
-                )
-            )
-        return sorted(set(result))
+        return sorted({base_lang_strings[key] for key in self.get_industry_all_name_strings(industry)})
 
     def get_nearby_station_name(self, industry):
         station_name = utils.unwrap_nml_string_declaration(
@@ -149,20 +148,17 @@ class DocHelper(object):
         return base_lang_strings[station_name]
 
     def get_registered_cargo_sorted_by_name(self):
-        # cargos don't store the name as a python attr, but we often need to iterate over their names in A-Z order
-        result = dict(
-            (self.get_cargo_name(cargo), cargo) for cargo in registered_cargos
+        # A display name is not a unique key. Preserve every internal ID.
+        return sorted(
+            ((self.get_cargo_name(c), c) for c in registered_cargos),
+            key=lambda item: (item[0], item[1].id),
         )
-        return sorted(result.items())
 
     def get_registered_industries_sorted_by_name(self):
-        # industries don't store the name as a python attr, but we often need to iterate over their names in A-Z order
-        # note the list slice so that we sort on the first name in alpha-order for industries with multiple names
-        result = dict(
-            (self.get_industry_all_names(industry)[0], industry)
-            for industry in registered_industries
+        return sorted(
+            ((self.get_industry_all_names(i)[0], i) for i in registered_industries),
+            key=lambda item: (item[0], item[1].id),
         )
-        return sorted(result.items())
 
     def get_economy_extra_info(self, economy):
         return base_lang_strings.get("ECONOMY_INFO_" + economy.id, "")
@@ -201,24 +197,9 @@ class DocHelper(object):
         result = sorted(result, key=self.get_industry_name)
         return result
 
-    def cargo_is_unused_in_any_economy(self, cargo):
-        result = 0
-        for economy in registered_economies:
-            result += len(self.industries_accepting_cargo(cargo, economy))
-            result += len(self.industries_producing_cargo(cargo, economy))
-        if result == 0:
-            return True
-        else:
-            return False
-
     def cargo_is_unused(self, cargo, economy):
-        result = 0
-        result += len(self.industries_accepting_cargo(cargo, economy))
-        result += len(self.industries_producing_cargo(cargo, economy))
-        if result == 0:
-            return True
-        else:
-            return False
+        # Towns handle some cargos even when no industry accepts or produces them.
+        return cargo not in economy_schemas[economy]["enabled_cargos"]
 
     def get_cargo_objects_from_labels(self, cargo_list):
         result = []
@@ -352,13 +333,10 @@ def render_docs(doc_list, file_type, use_markdown=False, source_is_repo_root=Fal
         else:
             subdir = ""
         # save the results of templating
-        doc_file = codecs.open(
-            os.path.join(docs_output_path, subdir, doc_name + "." + file_type),
-            "w",
-            "utf8",
-        )
-        doc_file.write(doc)
-        doc_file.close()
+        output = Path(docs_output_path) / subdir / (doc_name + "." + file_type)
+        if file_type == "html":
+            doc = "\n".join(line.rstrip() for line in doc.splitlines() if line.strip()) + "\n"
+        output.write_text(doc, encoding="utf-8")
 
 
 def main():
@@ -390,14 +368,7 @@ def main():
     processed_cargo_icons_spritesheet.save(output_path, optimize=True, transparency=0)
 
     # render standard docs from a list
-    html_docs = [
-        "get_started",
-        "code_reference",
-        "economies",
-        "cargos",
-        "industries",
-        "translations",
-    ]
+    html_docs = [page for page in metadata["pages"] if page != "changelog"]
     txt_docs = ["readme"]
     license_docs = ["license"]
     markdown_docs = ["changelog"]

@@ -1,23 +1,15 @@
 <tal:page_with_sidebar_template metal:use-macro="load: main_template.pt">
 
 <div metal:fill-slot='body'>
-    <div class="page-header">
+    <div class="page-header" id="directory">
         <div class="row">
             <div class="col-xs-12 col-sm-5">
-                <h2>Industries (${len(registered_industries)})</h2>
+                <h1>Industries (${len(registered_industries)})</h1>
             </div>
             <div class="col-xs-12 col-sm-7">
                 <div class="text-right" style="margin-top:22px;">
-                    <script type="text/javascript">
-                        <!--
-                        function MM_jumpMenu(targ,selObj,restore){ //v3.0
-                        eval(targ+".location='"+selObj.options[selObj.selectedIndex].value+"'");
-                        if (restore) selObj.selectedIndex=0;
-                        }
-                        //-->
-                    </script>
                     <label for="jumpmenu">Jump to industry:</label>
-                    <select id="jumpmenu" name="jumpmenu" onchange="MM_jumpMenu('parent',this,1)">
+                    <select id="jumpmenu" name="jumpmenu" onchange="location.hash = this.value">
                         <option value="#">Choose industry...</option>
                         <tal:industries repeat="item doc_helper.get_registered_industries_sorted_by_name()">
                             <tal:industry define="name item[0]; industry item[1]">
@@ -28,23 +20,25 @@
                 </div>
             </div>
         </div>
+        <p>Includes all registered definitions. Entries outside the current economies are marked as unused.</p>
     </div>
     <br />
     <tal:industries repeat="item doc_helper.get_registered_industries_sorted_by_name()">
         <tal:industry define="name item[0]; industry item[1]">
-            <div class="row" id="${industry.id}" style="padding-bottom:20px;">
-                <div class="col-xs-12 col-sm-3">
-                    <h3 class="firs-title-with-anchor">
+            <div class="row" id="${industry.id}" tal:define="has_image doc_helper.has_image(industry); active doc_helper.is_active_industry(industry)">
+                <div class="col-xs-12 col-md-3">
+                    <h3 class="entry-title">
                         <a href="#${industry.id}">${' / '.join(doc_helper.get_industry_all_names(industry))}</a>
                     </h3>
                     <p class="muted" tal:condition="len(doc_helper.get_industry_all_names(industry)) > 1">Industry name varies by economy.</p>
                     <p class="muted">${doc_helper.get_industry_extra_info(industry)}</p>
                 </div>
-                <div class="col-xs-12 col-sm-5">
-                    <img src="static/img/industries/${industry.id}.png" alt="${doc_helper.get_industry_name(industry)}" />
+                <div class="col-xs-12 col-md-4" tal:condition="has_image">
+                    <img class="img-responsive" loading="lazy" width="400" height="221" src="static/img/industries/${industry.id}.png" alt="${doc_helper.get_industry_name(industry)}" />
                 </div>
-                <div class="col-xs-12 col-sm-4">
-                    <table class="table table-bordered table-striped table-condensed">
+                <div class="col-xs-12 ${'col-md-5' if has_image else 'col-md-9'}">
+                    <p tal:condition="not active">Unused in all current economies.</p>
+                    <table tal:condition="active" class="table table-bordered table-striped table-condensed">
                         <thead>
                             <tr>
                                 <th>Economy</th>
@@ -84,9 +78,8 @@
                     </table>
                 </div>
             </div>
-            <br />
+            <a class="back-link" href="#directory">Back to industries ↑</a>
             <hr />
-            <br />
         </tal:industry>
     </tal:industries>
 </div>
