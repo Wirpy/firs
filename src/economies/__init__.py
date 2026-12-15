@@ -16,11 +16,12 @@ from economies import basic_tropic
 basic_tropic.economy.register()
 
 
-from economies import basic_arctic
-basic_arctic.economy.register()
+# Industry files still define variations for economies under development.
+# Load those definitions without registering them for the GRF or manual.
+from economies import basic_arctic, better_living_through_chemistry, in_a_hot_country
 
-from economies import better_living_through_chemistry
-better_living_through_chemistry.economy.register()
-
-from economies import in_a_hot_country
-in_a_hot_country.economy.register()
+defined_economies = registered_economies + [
+    basic_arctic.economy,
+    better_living_through_chemistry.economy,
+    in_a_hot_country.economy,
+]

@@ -22,7 +22,7 @@ templates = PageTemplateLoader(
 )
 
 from perm_storage_mappings import register_perm_storage_mapping, get_perm_num
-from economies import registered_economies
+from economies import defined_economies, registered_economies
 from industries import registered_industries
 
 def get_another_industry(id):
@@ -1175,7 +1175,7 @@ class Industry(object):
         self.industry_layouts = []
         self.default_industry_properties = IndustryProperties(**kwargs)
         self.economy_variations = {}
-        for economy in registered_economies:
+        for economy in defined_economies:
             self.add_economy_variation(economy)
         self.template = kwargs.get(
             "template", None
@@ -1185,16 +1185,7 @@ class Industry(object):
         )
 
     def register(self):
-        if (
-            len(
-                [
-                    i
-                    for i in self.economy_variations
-                    if self.economy_variations[i].enabled is True
-                ]
-            )
-            == 0
-        ):
+        if not self.economies_enabled_for_industry:
             utils.echo_message(self.id + " is not used in any economy")
         registered_industries.append(self)
 

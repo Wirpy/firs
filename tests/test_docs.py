@@ -68,6 +68,17 @@ class ManualTests(unittest.TestCase):
         self.assertIn("<code>CC_", reference.text)
         self.assertNotRegex(reference.text, r'<td class="text">\s*</td>')
 
+    def test_visible_economies(self):
+        expected = ["extreme_classic", "steel_city", "tropical_paradise"]
+        self.assertEqual(self.pages[DOCS / "html/economies.html"].entries, expected)
+        for name in ("get_started", "cargos", "industries"):
+            page = self.pages[DOCS / "html" / (name + ".html")]
+            targets = {link.partition("#")[2] for link in page.links
+                       if link.startswith("economies.html#")}
+            self.assertEqual(targets, set(expected), name)
+        for name in ("html/get_started.html", "html/economies.html", "readme.txt"):
+            self.assertNotIn("incomplete", (DOCS / name).read_text(encoding="utf-8").lower(), name)
+
     def test_content(self):
         for path in [*self.pages, DOCS / "readme.txt", DOCS / "changelog.txt"]:
             text = path.read_text(encoding="utf-8")
