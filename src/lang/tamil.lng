@@ -1,10 +1,16 @@
 ##grflangid 0x0a
 ##plural 0
 
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}XIS இன் அதிகாரப்பூர்வத் தொடர்ச்சி. andythenorth, FooBar, planetmaker, Terkhen, Yexo மற்றும் பலரின் பணியை அடிப்படையாகக் கொண்டு Emperor Jake வடிவமைத்தார். {SILVER}AXIS பற்றிய கூடுதல் தகவலுக்கு readme கோப்பைப் பார்க்கவும். {BLACK}உரிமம்: GPL v2.
 
 STR_PARAM_NAME_ECONOMIES                                                        :பொருளாதாரம்
+STR_PARAM_DESC_ECONOMIES                                                        :ஒவ்வொரு பொருளாதாரமும் வெவ்வேறு சரக்குகளையும் தொழில்களையும் வழங்குகிறது.
+STR_PARAM_DESC_NO_OPENINGS                                                      :இந்த அமைப்பு வீரர்கள் தொழில்களுக்கு நிதியளிப்பதையும் வளங்களைத் தேடுவதையும் தடுக்கிறது.
+STR_PARAM_NAME_NO_OPENINGS                                                      :தொழில்களுக்கு நிதியளிப்பதையும் வளங்களைத் தேடுவதையும் தடை செய்
 
-
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :அதீத மரபு
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :வெப்பமண்டலச் சொர்க்கம்
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :எஃகு நகரம்
 
 STR_CARGO_NAME_ALCOHOL                                                          :மதுசாரம்
 STR_CARGO_NAME_BAUXITE                                                          :பாக்சைட்டு
@@ -43,3 +49,7 @@ STR_TOWN                                                                        
 STR_STATION                                                                     :{STRING} {STRING}
 
 STR_STATION_ANIMALS                                                             :குதிரை சந்தை
+
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS இயங்க OpenTTD 1.7.0 (r27769) அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}பொருந்தாத அளவுரு: {ORANGE}AXIS உடன் இயங்க CanSet இன் அளவுரு 2 இன் மதிப்பு 0 ஆக இருக்க வேண்டும்.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}பொருந்தாத அளவுரு: {ORANGE}AXIS உடன் இயங்க NA City Set இன் அளவுரு 2 இன் மதிப்பு 0 ஆக இருக்க வேண்டும்.

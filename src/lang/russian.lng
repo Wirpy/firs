@@ -3,15 +3,15 @@
 ##gender m f n p
 ##case abl acc dat f gen m n nom p pre
 
-STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Официальный преемник XIS. Разработан Emperor Jake, основан на коде FIRS 4 от andythenorth, FooBar, planetmaker, Terkhen, Yexo и многих других. {SILVER}Для получения дополнительной информации, в том числе о том, как использовать AXIS, читайте readme. {BLACK}Лицензия: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Официальный преемник XIS. Разработан Emperor Jake на основе работ andythenorth, FooBar, planetmaker, Terkhen, Yexo и многих других. {SILVER}Подробнее об AXIS в файле readme. {BLACK}Лицензия: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Максимальная удалённость местоположения рыболовных промыслов, нефтянных вышек и участков углубления дна от побережья в клетках.
-STR_PARAM_DESC_ECONOMIES                                                        :Грузы и предприятия различны в каждой экономике.{}{}Тарифы на оплату перевозки в каждой экономике также отличаются. Для игроков желающих играть в упрощенный вариант, 'Простая' экономика содержит меньше грузов и предприятий чем другие FIRS экономики.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Без создания новых предприятий во время игры.{}Игроки не смогут профинансировать или разведать предприятия.{}Предприятия будут созданы в начале игры при создании мира (в зависимости от использованных настроек).
+STR_PARAM_DESC_ECONOMIES                                                        :В каждой экономике свой набор грузов и предприятий.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Эта настройка запрещает игрокам финансировать новые предприятия и разведывать месторождения.
 STR_PARAM_DESC_NO_SPAWNING                                                      :По умолчанию новые отрасли не будут появляться случайно во время игры.{}{}Если включена опция {SILVER}разрешено появляться{BLACK}, отрасли будут появляться случайно в течение игры. Количество определяется настройкой плотности промышленности.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Макс. удалённость предприятий на море от побережья в клетках
 STR_PARAM_NAME_ECONOMIES                                                        :Экономика
-STR_PARAM_NAME_NO_OPENINGS                                                      :Запретить создание предприятий во время игры
+STR_PARAM_NAME_NO_OPENINGS                                                      :Запретить финансирование предприятий и разведку месторождений
 STR_PARAM_NAME_NO_SPAWNING                                                      :Разрешить порождение отраслей промышленности во время игрового процесса
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :без ограничений
 
@@ -25,13 +25,9 @@ STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              
 STR_PARAM_NAME_EXPERIMENTAL_FEATURES                                            :Включить экспериментальные функции
 STR_PARAM_DESC_EXPERIMENTAL_FEATURES                                            :Включение или выключение экспериментальных функций.
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Умеренная Простая
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Арктическая Простая
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Тропическая Простая
-STR_PARAM_VALUE_ECONOMIES_TROPICAL_PARADISE                                     :Тропический Рай
-STR_PARAM_VALUE_ECONOMIES_BETTER_LIVING_THROUGH_CHEMISTRY                       :Формула Счастья
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                      :Сердце Тьмы
-STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Стальной Город
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Экстремальная классика
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Тропический рай
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Стальной город
 
 
 STR_CARGO_NAME_ACETIC_ACID                                                      :Уксусная кислота
@@ -188,9 +184,6 @@ STR_CARGO_NAME_TIMBER                                                           
 STR_CARGO_NAME_TIMBER.acc                                                       :пиломатериалы
 STR_CARGO_NAME_TIMBER.gen                                                       :пиломатериалов
 # cargo uses Sodium Hydroxide as string as it's interchangeable with Lye, but lye is convenient for filename / cargo label
-STR_CARGO_NAME_LUMBER                                                           :Лесоматериалы
-STR_CARGO_NAME_LUMBER.acc                                                       :лесоматериалы
-STR_CARGO_NAME_LUMBER.gen                                                       :лесоматериалов
 STR_CARGO_NAME_LYE                                                              :Гидроксид натрия
 STR_CARGO_NAME_LYE.acc                                                          :гидроксид натрия
 STR_CARGO_NAME_LYE.gen                                                          :гидроксида натрия
@@ -427,7 +420,6 @@ STR_CARGO_UNIT_TIMBER                                                           
 # cargo uses Sodium Hydroxide as string as it's interchangeable with Lye, but lye is convenient for filename / cargo label
 STR_CARGO_UNIT_LYE                                                              :{VOLUME} щелочи
 STR_CARGO_UNIT_MANGANESE                                                        :{WEIGHT} марганца
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} лесоматериалов
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} металла
 STR_CARGO_UNIT_MEAT                                                             :{WEIGHT} мяса
 STR_CARGO_UNIT_METHANE                                                          :{VOLUME} метана
@@ -544,7 +536,6 @@ STR_CID_HYDROGEN                                                                
 STR_CID_IRON_ORE                                                                :{TINYFONT}ЖЕРУ
 STR_CID_KAOLIN                                                                  :{TINYFONT}БЕГЛ
 STR_CID_LIMESTONE                                                               :{TINYFONT}ИЗВЕ
-STR_CID_LUMBER                                                                  :{TINYFONT}ЛЕМА
 STR_CID_LIVESTOCK                                                               :{TINYFONT}ЖВТН
 STR_CID_LOGS                                                                    :{TINYFONT}БРЁВ
 STR_CID_TIMBER                                                                  :{TINYFONT}ДРЕВ
@@ -615,11 +606,11 @@ STR_CID_YARN                                                                    
 STR_CID_ZINC                                                                    :{TINYFONT}ЦИНК
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS не предназначен для использования в игрушечном мире
-STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: Для работы FIRS требуется OpenTTD 1.7.0 (для тех, кто использует trunk-сборки, необходима сборка r27769).
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS не предназначен для использования в игрушечном мире
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: Для AXIS требуется OpenTTD 1.7.0 (r27769) или новее.
 STR_ERR_INCOMPATIBLE_SET                                                        :{ORANGE}E01: {YELLOW}Несовместимый набор: {ORANGE}{STRING}
-STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Несовместимый параметр: {ORANGE}CanSet параметр 2 должен быть 0 чтобы работать с FIRS.
-STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Несовместимый параметр: {ORANGE}NA City Set параметр 2 должен быть 0 чтобы работать с FIRS.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Несовместимый параметр: {ORANGE}Для работы с AXIS параметр 2 набора CanSet должен иметь значение 0.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Несовместимый параметр: {ORANGE}Для работы с AXIS параметр 2 набора NA City Set должен иметь значение 0.
 STR_ERR_INCOMPATIBLE_SET_TTRS_VERSION                                           :{ORANGE}E04: {YELLOW}Несовместимая версия: {ORANGE}Total Town Replacement Set должен быть версии 3.11 или новее.
 
 

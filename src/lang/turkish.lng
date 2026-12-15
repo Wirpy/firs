@@ -2,10 +2,16 @@
 ##plural 1
 ##case tamlanan
 
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}XIS’in resmî devamıdır. Emperor Jake tarafından andythenorth, FooBar, planetmaker, Terkhen, Yexo ve birçok kişinin çalışmaları temel alınarak tasarlandı. {SILVER}AXIS hakkında daha fazla bilgi için readme dosyasına bakın. {BLACK}Lisans: GPL v2.
 
+STR_PARAM_DESC_ECONOMIES                                                        :Her ekonomi farklı bir yük ve sanayi bileşimi sunar.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Bu ayar, oyuncuların sanayi tesislerini finanse etmesini veya kaynak aramasını engeller.
+STR_PARAM_NAME_ECONOMIES                                                        :Ekonomi
+STR_PARAM_NAME_NO_OPENINGS                                                      :Sanayi finansmanını ve kaynak aramayı yasakla
 
-
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Basit Ilıman
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Ekstrem Klasik
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropik Cennet
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Çelik Şehri
 
 STR_CARGO_NAME_ALCOHOL                                                          :Alkol
 STR_CARGO_NAME_BAUXITE                                                          :Boksit
@@ -18,7 +24,7 @@ STR_CARGO_NAME_COPPER                                                           
 STR_CARGO_NAME_FIBRES                                                           :Bitkisel Elyaf
 STR_CARGO_NAME_FISH                                                             :Balık
 STR_CARGO_NAME_FRUITS                                                           :Meyve
-STR_CARGO_NAME_LUMBER                                                           :Kereste
+STR_CARGO_NAME_TIMBER                                                           :Kereste
 STR_CARGO_NAME_METAL                                                            :Metal
 STR_CARGO_NAME_MILK                                                             :Süt
 STR_CARGO_NAME_NITRATES                                                         :Nitrat
@@ -43,7 +49,7 @@ STR_CARGO_UNIT_COPPER                                                           
 STR_CARGO_UNIT_FIBRES                                                           :{SIGNED_WORD} bitkisel elyaf
 STR_CARGO_UNIT_FISH                                                             :{WEIGHT} balık
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} meyve
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} kereste
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} kereste
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} metal
 STR_CARGO_UNIT_MILK                                                             :{VOLUME} süt
 STR_CARGO_UNIT_NITRATES                                                         :{WEIGHT} nitrat
@@ -67,7 +73,7 @@ STR_CID_COFFEE                                                                  
 STR_CID_COPPER                                                                  :{TINYFONT}BA
 STR_CID_FIBRES                                                                  :{TINYFONT}EL
 STR_CID_FISH                                                                    :{TINYFONT}BA
-STR_CID_LUMBER                                                                  :{TINYFONT}KE
+STR_CID_TIMBER                                                                  :{TINYFONT}KE
 STR_CID_METAL                                                                   :{TINYFONT}ME
 STR_CID_MILK                                                                    :{TINYFONT}ST
 STR_CID_NITRATES                                                                :{TINYFONT}NI
@@ -79,7 +85,10 @@ STR_CID_VEHICLE_PARTS                                                           
 STR_CID_WOOL                                                                    :{TINYFONT}YN
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS Oyuncak yer biçeminde kullanılamaz
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS Oyuncak yer biçeminde kullanılamaz
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS, OpenTTD 1.7.0 (r27769) veya daha yeni bir sürüm gerektirir.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Uyumsuz parametre: {ORANGE}CanSet paketinin AXIS ile çalışması için 2. parametresi 0 olmalıdır.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Uyumsuz parametre: {ORANGE}NA City Set paketinin AXIS ile çalışması için 2. parametresi 0 olmalıdır.
 
 
 STR_IND_BREWERY                                                                 :Bira Fabrikası

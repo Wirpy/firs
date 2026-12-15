@@ -2,15 +2,19 @@
 ##plural 0
 ##case n
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industry Replacement Set{}{BLACK}De {SILVER}andythenorth{BLACK} kaj {SILVER}FooBar{BLACK}.{}{BLACK}'1,000 revizoj kaj nombranta...'{BLACK}{}{}Retpaĝo: {SILVER}www.tt-foundry.com/sets/FIRS{BLACK}.Licenco: {SILVER}GPL v2{BLACK}.Specialiaj dankoj al {SILVER}Ammler{BLACK}, {SILVER}Core Xii{BLACK}, {SILVER}Irwe{BLACK}, {SILVER}planetmaker{BLACK} kaj {SILVER}Zephyris{BLACK}.Uzas partojn de {SILVER}eGRVTS{BLACK}, {SILVER}ISR{BLACK} kaj {SILVER}OpenGFX{BLACK}.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}La oficiala posteulo de XIS. Projektita de Emperor Jake, surbaze de la laboro de andythenorth, FooBar, planetmaker, Terkhen, Yexo kaj multaj aliaj. {SILVER}Legu la dosieron readme por pli da informoj pri AXIS. {BLACK}Permesilo: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maksimuma distanco de fiŝkaptejoj, oleplatformoj, kaj skrapejoj de la marbordo en kaheloj.
-STR_PARAM_DESC_ECONOMIES                                                        :Kiam elfinis, FIRS havos diversajn ekonomiojn. Ŝarĝoj kaj industrioj varias en ĉiu ekonomio. Ŝarĝaj pagaj procentoj ankaŭ estas diferenca en ĉiu ekonomio.{}{}{SILVER}Hodiaŭa nur unu ekonomio estas disponebla :)
-STR_PARAM_DESC_NO_OPENINGS                                                      :Ne novajn industriojn estos konstruata dum la ludo.{}Ludistoj ne povos fundi aŭ prospektori.{}Industrioj estos konstruata je la eko de la ludo per la mapa kreinto(dependi de la mapa agordoj estas uzata).
+STR_PARAM_DESC_ECONOMIES                                                        :Ĉiu ekonomio ofertas malsaman kombinon de kargoj kaj industrioj.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Ĉi tiu agordo malebligas al ludantoj financi industriojn aŭ prospektori.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maksimuma marborda distanco de mara industrioj en kaheloj
 STR_PARAM_NAME_ECONOMIES                                                        :Ekonomio
-STR_PARAM_NAME_NO_OPENINGS                                                      :Ne permesi industriajn konstruo dum la ludo
+STR_PARAM_NAME_NO_OPENINGS                                                      :Malpermesi financi industriojn aŭ prospektori
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Ne limigo
+
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Ekstrema klasikaĵo
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropika paradizo
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Ŝtalurbo
 
 
 
@@ -24,7 +28,7 @@ STR_CARGO_NAME_FIBRES                                                           
 STR_CARGO_NAME_FISH                                                             :Fiŝo
 STR_CARGO_NAME_FARM_SUPPLIES                                                    :Terkulturaprovizoj
 STR_CARGO_NAME_FRUITS                                                           :Fruktoj
-STR_CARGO_NAME_LUMBER                                                           :Prilaborita Ligno
+STR_CARGO_NAME_TIMBER                                                           :Prilaborita Ligno
 STR_CARGO_NAME_METAL                                                            :Metalo
 STR_CARGO_NAME_MILK                                                             :Lakto
 STR_CARGO_NAME_PETROL                                                           :Petrolo
@@ -45,7 +49,7 @@ STR_CARGO_UNIT_FIBRES                                                           
 STR_CARGO_UNIT_FISH                                                             :{WEIGHT} da fiŝo
 STR_CARGO_UNIT_FMSP                                                             :{SIGNED_WORD} kesto{P 0 "" j} da terkultulaprovizoj
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} da fruktoj
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} da prilaborita ligno
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} da prilaborita ligno
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} da metalo
 STR_CARGO_UNIT_MILK                                                             :{VOLUME} da lakto
 STR_CARGO_UNIT_PETROL                                                           :{VOLUME} da petrolo
@@ -65,7 +69,7 @@ STR_CID_ENGINEERING_SUPPLIES                                                    
 STR_CID_FARM_SUPPLIES                                                           :{TINYFONT}TP
 STR_CID_FIBRES                                                                  :{TINYFONT}NF
 STR_CID_FISH                                                                    :{TINYFONT}FI
-STR_CID_LUMBER                                                                  :{TINYFONT}PL
+STR_CID_TIMBER                                                                  :{TINYFONT}PL
 STR_CID_METAL                                                                   :{TINYFONT}ML
 STR_CID_MILK                                                                    :{TINYFONT}LK
 STR_CID_PETROL                                                                  :{TINYFONT}PT
@@ -77,12 +81,15 @@ STR_CID_SUGAR_BEET                                                              
 STR_CID_WOOL                                                                    :{TINYFONT}LN
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS ne estas farata por kongrui ĉe la Toyland klimato
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS ne estas farata por kongrui ĉe la Toyland klimato
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :devas loki sub la neĝa linio.
 STR_ERR_LOCATION_NOT_ON_WATER                                                   :devas loki sur seka tero.
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :ne devas loki en la dezerto.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :ne povas loki sur krutaj deklivoj.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS bezonas OpenTTD 1.7.0 (r27769) aŭ pli novan.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Nekongrua parametro: {ORANGE}Parametro 2 de CanSet devas esti 0 por funkcii kun AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Nekongrua parametro: {ORANGE}Parametro 2 de NA City Set devas esti 0 por funkcii kun AXIS.
 
 STR_IND_ALUMINIUM_PLANT                                                         :Aluminifarejo
 STR_IND_ARABLE_FARM                                                             :Plugebla Farmo

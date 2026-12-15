@@ -3,14 +3,14 @@
 ##gender middle male female
 ##case nom lok aku vok dat ins gen
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Zamjenski Industrijski Set{}{BLACK}Od {SILVER}andythenorth{BLACK} i {SILVER}FooBar{BLACK}.{}{BLACK}'1,000 obaveza i dalje...'{BLACK}{}{}Website: {SILVER}www.tt-foundry.com/sets/FIRS{BLACK}.Licenca: {SILVER}GPL v2{BLACK}.Posebne zahvale {SILVER}Ammler{BLACK}, {SILVER}Core Xii{BLACK}, {SILVER}Irwe{BLACK}, {SILVER}planetmaker{BLACK} i {SILVER}Zephyris{BLACK}.Koristi dijelove od {SILVER}eGRVTS{BLACK}, {SILVER}ISR{BLACK} i {SILVER}OpenGFX{BLACK}.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Službeni nasljednik XIS-a. Osmislio ga je Emperor Jake na temelju rada suradnika andythenorth, FooBar, planetmaker, Terkhen, Yexo i mnogih drugih. {SILVER}Više o AXIS-u potražite u datoteci readme. {BLACK}Licenca: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Najveća udaljenost ribarskih polja, naftnih platformi i jaružališta od obale u poljima.
-STR_PARAM_DESC_ECONOMIES                                                        :Svaka ekonomija daje različite kombinacije tereta i industrija.{}{}Za igrače koji žele jednostavnost igre, {SILVER}Osnovne {BLACK} ekonomije imaju manje industrija i tereta nego druge FIRS ekonomije.{}{}Na FIRS web stranici se nalaze detaljne informacije o svakoj vrsti ekonomije.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Po osnovnoj postavci, tijekom igre neće se otvarati nove industrije.{}{}Ako je {SILVER}"spriječi otvaranje" {BLACK} uključeno, industrije se neće otvarati tijekom igre, a igrači neće moći financirati ili istraživati nove industrije.
+STR_PARAM_DESC_ECONOMIES                                                        :Svako gospodarstvo nudi drugačiju kombinaciju tereta i industrija.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Ova postavka onemogućuje igračima financiranje industrija ili istraživanje nalazišta.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Najveća udaljenost od obale za pomorske industrije u poljima
 STR_PARAM_NAME_ECONOMIES                                                        :Ekonomija
-STR_PARAM_NAME_NO_OPENINGS                                                      :Zabrani otvaranje novih industrija tijekom igre
+STR_PARAM_NAME_NO_OPENINGS                                                      :Zabrani financiranje industrija i istraživanje nalazišta
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Bez limita
 
 STR_PARAM_NAME_PRIMARY_LEVEL1_REQUIREMENT                                       :Kutije potrepština potrebne za Unaprijeđenu primarnu proizvodnju (osnovna postavka 16)
@@ -20,11 +20,9 @@ STR_PARAM_NAME_PRIMARY_LEVEL1_BONUS                                             
 STR_PARAM_NAME_PRIMARY_LEVEL2_BONUS                                             :Nivo Masovne primarne proizvodnje (%)
 STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              :Proizvodnja na farmama, u rudnicima i sličnim industrijama kada su potrebe dostave zadovoljene (kao postotak {SILVER}Normalnog {BLACK} nivoa proizvodnje).
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Osnovna - umjerena klima
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Osnovna - arktička klima
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Osnovna - tropska klima
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                          :U vrućoj zemlji
-STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Grad od Čelika
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Ekstremna klasika
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropski raj
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Grad od čelika
 
 STR_CARGO_NAME_ACID                                                             :Kiselina
 STR_CARGO_NAME_ALCOHOL                                                          :Alkohol
@@ -49,7 +47,7 @@ STR_CARGO_NAME_FERTILISER                                                       
 STR_CARGO_NAME_FRUITS                                                           :Voće
 STR_CARGO_NAME_KAOLIN                                                           :Kaolinit
 STR_CARGO_NAME_LIMESTONE                                                        :Vapnenac
-STR_CARGO_NAME_LUMBER                                                           :Drvo
+STR_CARGO_NAME_TIMBER                                                           :Drvo
 STR_CARGO_NAME_METAL                                                            :Metal
 STR_CARGO_NAME_MILK                                                             :Mlijeko
 STR_CARGO_NAME_MANGANESE                                                        :Mangan
@@ -103,7 +101,7 @@ STR_CARGO_UNIT_FMSP                                                             
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} voća
 STR_CARGO_UNIT_KAOLIN                                                           :{WEIGHT} kaolinita
 STR_CARGO_UNIT_LIMESTONE                                                        :{WEIGHT} vapnenca
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} drva
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} drva
 STR_CARGO_UNIT_LYE                                                              :{VOLUME} lužine
 STR_CARGO_UNIT_MANGANESE                                                        :{WEIGHT} mangana
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} metala
@@ -158,7 +156,7 @@ STR_CID_FIBRES                                                                  
 STR_CID_FISH                                                                    :{TINYFONT}RI
 STR_CID_KAOLIN                                                                  :{TINYFONT}KN
 STR_CID_LIMESTONE                                                               :{TINYFONT}VA
-STR_CID_LUMBER                                                                  :{TINYFONT}DR
+STR_CID_TIMBER                                                                  :{TINYFONT}DR
 STR_CID_LYE                                                                     :{TINYFONT}LU
 STR_CID_MANGANESE                                                               :{TINYFONT}MN
 STR_CID_METAL                                                                   :{TINYFONT}ML
@@ -192,7 +190,7 @@ STR_CID_WOOL                                                                    
 STR_CID_ZINC                                                                    :{TINYFONT}CN
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS nije predviđen za korištenje u Zemlji igračaka
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS nije predviđen za korištenje u Zemlji igračaka
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :mora biti smješteno ispod linije snijega.
 STR_ERR_LOCATION_NOT_BELOW_SNOWLINE                                             :mora biti smješteno iznad linije snijega.
@@ -200,6 +198,9 @@ STR_ERR_LOCATION_NOT_ON_WATER                                                   
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :ne smije biti smješteno u pustinji.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :ne može biti smješteno na nagibima.
 STR_ERR_LOCATION_LIMIT_1_PER_TOWN                                               :dozvoljena je samo jedna industrija ovog tipa po gradu.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS zahtijeva OpenTTD 1.7.0 (r27769) ili noviji.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Nekompatibilan parametar: {ORANGE}Parametar 2 dodatka CanSet mora biti 0 za rad s AXIS-om.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Nekompatibilan parametar: {ORANGE}Parametar 2 dodatka NA City Set mora biti 0 za rad s AXIS-om.
 
 STR_IND_ALUMINIUM_PLANT                                                         :Ljevaonica aluminija
 STR_IND_AMMONIA_PLANT                                                           :Tvornica amonijaka

@@ -1,14 +1,21 @@
 ##grflangid 0x3d
 ##plural 0
 
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}The official successor to XIS. Designed by Emperor Jake, building on work by andythenorth, FooBar, planetmaker, Terkhen, Yexo and many others. {SILVER}See the readme for more information about AXIS. {BLACK}Licence: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maximum distance of fishing grounds, oil rigs and dredging sites from the coast in tiles.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maximum coastal distance of marine industries in tiles
-
 STR_PARAM_NAME_PRIMARY_LEVEL2_REQUIREMENT                                       :Supply crates required for Gung-ho primary production (default 80)
 STR_PARAM_DESC_PRIMARY_LEVEL_REQUIREMENT                                        :Farms, mines and similar industries will increase production when supply crates are delivered, first to {SILVER}Enhanced{BLACK}, and then to {SILVER}Gung-ho{BLACK}, if enough crates are delivered.{}{}The default values are good, but if you need to, you can change them here.{}{}Cargo requirements for port-type industries will be 8x the values set here.
 STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              :Production at farms, mines and similar industries when supply requirements are met (as percentage of {SILVER}Normal {BLACK}production level).
+STR_PARAM_DESC_ECONOMIES                                                        :Each economy provides a different combination of cargoes and industries.
+STR_PARAM_DESC_NO_OPENINGS                                                      :This setting prevents players from funding or prospecting for industries.
+STR_PARAM_NAME_ECONOMIES                                                        :Economy
+STR_PARAM_NAME_NO_OPENINGS                                                      :Forbid funding or prospecting for industries
 
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Extreme Classic
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropical Paradise
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Steel City
 
 STR_CARGO_NAME_ACID                                                             :Acid
 STR_CARGO_NAME_BEANS                                                            :Beans
@@ -84,3 +91,7 @@ STR_STATION_KIMBERLITE_DEPOSITS                                                 
 STR_STATION_REFINERY                                                            :Refinery
 STR_STATION_SHARP_STREET                                                        :Sharp Street
 STR_STATION_SILO                                                                :Silo
+
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS requires OpenTTD 1.7.0 or later (r27769 for trunk builds).
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Incompatible parameter: {ORANGE}CanSet parameter 2 must be 0 to work with AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Incompatible parameter: {ORANGE}NA City Set parameter 2 must be 0 to work with AXIS.

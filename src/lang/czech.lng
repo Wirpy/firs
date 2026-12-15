@@ -3,14 +3,14 @@
 ##gender fp map f mnp m n np
 ##case acc nom loc big voc ins dat small gen
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industry Replacement Set{}{BLACK}By {SILVER}andythenorth{BLACK} and {SILVER}FooBar{BLACK}.{}{BLACK}'1,000 commits and counting...'{BLACK}{}{}Website: {SILVER}www.tt-foundry.com/sets/FIRS{BLACK}.License: {SILVER}GPL v2{BLACK}.Special thanks to {SILVER}Ammler{BLACK}, {SILVER}Core Xii{BLACK}, {SILVER}Irwe{BLACK}, {SILVER}planetmaker{BLACK} and {SILVER}Zephyris{BLACK}.Uses parts of {SILVER}eGRVTS{BLACK}, {SILVER}ISR{BLACK} and {SILVER}OpenGFX{BLACK}.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Oficiální nástupce XIS. Navrhl jej Emperor Jake na základě práce autorů andythenorth, FooBar, planetmaker, Terkhen, Yexo a mnoha dalších. {SILVER}Další informace o AXIS najdete v souboru readme. {BLACK}Licence: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maximální vzdálenost loviště ryb a těžby podvodních sedimentů od pobřeží.
-STR_PARAM_DESC_ECONOMIES                                                        :Každá ekonomika poskytuje různou kombinaci nákladů a průmyslu.{}{} {SILVER}Základní {BLACK}ekonomiky obsahují méně průmyslu a nákladů než ostatní FIRS ekonomiky a jsou tedy vhodné i pro začínající hráče.{}{}Detailní informace ke každé ekonomice jsou k dispozici na stránkách FIRSu.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Ve výchozím nastavení je během hry stavěn nový průmysl.{}{}Pokud je aktivní nastavení {SILVER}zakázat stavbu{BLACK}, nový průmysl nebude během hry stavěn a hráči není umožněno stavět či financovat nový průmysl.
+STR_PARAM_DESC_ECONOMIES                                                        :Každá ekonomika nabízí jinou kombinaci nákladů a průmyslových podniků.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Toto nastavení hráčům znemožní financovat podniky nebo provádět průzkum ložisek.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maximální vzdálenost vodního průmyslu
 STR_PARAM_NAME_ECONOMIES                                                        :Ekonomika
-STR_PARAM_NAME_NO_OPENINGS                                                      :Zabránit stavbě průmyslu během hry.
+STR_PARAM_NAME_NO_OPENINGS                                                      :Zakázat financování podniků a průzkum ložisek
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Bez limitu
 
 STR_PARAM_NAME_PRIMARY_LEVEL1_REQUIREMENT                                       :Krabic zásob potřebných pro Zvýšenou primární produkci (výchozí 16)
@@ -20,10 +20,8 @@ STR_PARAM_NAME_PRIMARY_LEVEL1_BONUS                                             
 STR_PARAM_NAME_PRIMARY_LEVEL2_BONUS                                             :Gung-ho primární úroveň produkce (%)
 STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              :Produkce farem, dolů a podobného průmyslu v případě dodání požadovaného množství zásob (procento {SILVER}Normální {BLACK}úrovně produkce).
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Základní mírná
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Základní arktická
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Základní tropická
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                      :V subtropech
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Extrémní klasika
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropický ráj
 STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Ocelové město
 
 STR_CARGO_NAME_ACETIC_ACID                                                      :Kyselina octová
@@ -76,7 +74,7 @@ STR_CARGO_NAME_HYDROGEN                                                         
 STR_CARGO_NAME_KAOLIN                                                           :Kaolin
 STR_CARGO_NAME_LOGS                                                             :Klády
 STR_CARGO_NAME_LIMESTONE                                                        :Vápenec
-STR_CARGO_NAME_LUMBER                                                           :Řezivo
+STR_CARGO_NAME_TIMBER                                                           :Řezivo
 STR_CARGO_NAME_LYE                                                              :Hydroxid sodný
 STR_CARGO_NAME_METAL                                                            :Kov
 STR_CARGO_NAME_MILK                                                             :Mléko
@@ -162,7 +160,7 @@ STR_CARGO_UNIT_CHROMITE_ORE                                                     
 STR_CARGO_UNIT_CLAY                                                             :{WEIGHT} jílu
 STR_CARGO_UNIT_CLEANING_AGENTS                                                  :{WEIGHT} čistících prostředků
 STR_CARGO_UNIT_COAL_TAR                                                         :{VOLUME} dehtu
-STR_CARGO_UNIT_COFFEE                                                           :{SIGNED_WORD} balík{P 0 "ů"} kávy
+STR_CARGO_UNIT_COFFEE                                                           :{SIGNED_WORD} balík{P 0 "" y ů} kávy
 STR_CARGO_UNIT_COKE                                                             :{WEIGHT} koksu
 STR_CARGO_UNIT_COPPER                                                           :{WEIGHT} mědi
 STR_CARGO_UNIT_COPPER_CONCENTRATE                                               :{WEIGHT} koncentrátu mědi
@@ -202,7 +200,7 @@ STR_CARGO_UNIT_NAPHTHA                                                          
 STR_CARGO_UNIT_NICKEL                                                           :{WEIGHT} niklu
 STR_CARGO_UNIT_NITRATES                                                         :{WEIGHT} ledku
 STR_CARGO_UNIT_NITROGEN                                                         :{VOLUME} dusíku
-STR_CARGO_UNIT_NUTS                                                             :{SIGNED_WORD} pyt{P 0 el le lů} kávy
+STR_CARGO_UNIT_NUTS                                                             :{SIGNED_WORD} pyt{P 0 el le lů} ořechů
 STR_CARGO_UNIT_OXYGEN                                                           :{VOLUME} kyslíku
 STR_CARGO_UNIT_OIL_SEEDS                                                        :{WEIGHT} olejných semen
 STR_CARGO_UNIT_PACKAGING                                                        :{WEIGHT} obalů
@@ -379,7 +377,7 @@ STR_CID_YARN                                                                    
 STR_CID_ZINC                                                                    :{TINYFONT}ZINE
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS není navržen pro použití v Zemi hraček
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS není navržen pro použití v Zemi hraček
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :musí být umístěn pod sněžnou čarou
 STR_ERR_LOCATION_NOT_BELOW_SNOWLINE                                             :musí být umístěn nad sněžnou čarou.
@@ -387,6 +385,9 @@ STR_ERR_LOCATION_NOT_ON_WATER                                                   
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :nesmí být umístěn v poušti.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :nelze umístit na příkrých svazích.
 STR_ERR_LOCATION_LIMIT_1_PER_TOWN                                               :povolen pouze jeden průmysl tohoto typu na město.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS vyžaduje OpenTTD 1.7.0 (r27769) nebo novější.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Nekompatibilní parametr: {ORANGE}Pro použití s AXIS musí být parametr 2 sady CanSet nastaven na 0.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Nekompatibilní parametr: {ORANGE}Pro použití s AXIS musí být parametr 2 sady NA City Set nastaven na 0.
 
 STR_IND_ALUMINIUM_PLANT                                                         :Hliníková huť
 STR_IND_ALUMINA_REFINERY                                                        :Slévárna hliníku

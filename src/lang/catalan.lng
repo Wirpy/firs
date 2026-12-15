@@ -2,21 +2,20 @@
 ##plural 0
 ##gender Masculin Femenin
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industry Replacement Set{}{BLACK}Fet per andythenorth, FooBar, planetmaker, Terkhen i Yexo, amb l'ajuda de molts altres. {SILVER}Consulteu el llegeix-me per a més informació, incloent-hi com usar FIRS. {BLACK}Llicència: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}El successor oficial de XIS. Dissenyat per Emperor Jake a partir del treball d’andythenorth, FooBar, planetmaker, Terkhen, Yexo i molts altres. {SILVER}Consulteu el fitxer llegiu-me per saber més sobre l’AXIS. {BLACK}Llicència: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Màxima distància en caselles des de caladors de pesca, plataformes petrolíferes i zones de dragatge fins la costa.
-STR_PARAM_DESC_ECONOMIES                                                        :Cada model d'economia ofereix una combinació diferent de càrregues i indústries.{}{}Per als jugadors que cerquin un estil de joc senzill, les economies "bàsiques" contenen menys tipus d'indústries i de càrregues.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Per defecte, durant el joc s'aniran obrint noves indústries.{}{}Si activeu l'impediment d'aparició d'indústries, no se n'obriran durant el joc, i els jugadors no podran financiar-ne ni prospeccionar-ne de noves.
+STR_PARAM_DESC_ECONOMIES                                                        :Cada economia ofereix una combinació diferent de càrregues i indústries.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Aquesta opció impedeix que els jugadors financin indústries o facin prospeccions.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Màxima distància a la costa en caselles per a les indústries marines
 STR_PARAM_NAME_ECONOMIES                                                        :Economia
-STR_PARAM_NAME_NO_OPENINGS                                                      :Impedeix l'aparició d'indústries durant el joc
+STR_PARAM_NAME_NO_OPENINGS                                                      :Impedeix finançar indústries o fer prospeccions
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Sense límit
 
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Economia Bàsica Temperada
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Economia Bàsica Àrtica
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Economia Bàsica Tropical
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                          :Heart of Darkness
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Clàssic extrem
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Paradís tropical
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Ciutat de l’acer
 
 STR_CARGO_NAME_ALCOHOL                                                          :{G=Masculin}Alcohol
 STR_CARGO_NAME_BAUXITE                                                          :{G=Femenin}Bauxita
@@ -30,7 +29,7 @@ STR_CARGO_NAME_FIBRES                                                           
 STR_CARGO_NAME_FISH                                                             :{G=Masculin}Peix
 STR_CARGO_NAME_FARM_SUPPLIES                                                    :{G=Masculin}Subministraments agrícoles
 STR_CARGO_NAME_FRUITS                                                           :{G=Femenin}Fruita
-STR_CARGO_NAME_LUMBER                                                           :{G=Masculin}Taulons
+STR_CARGO_NAME_TIMBER                                                           :{G=Masculin}Taulons
 STR_CARGO_NAME_METAL                                                            :{G=Masculin}Metall
 STR_CARGO_NAME_MILK                                                             :{G=Femenin}Llet
 STR_CARGO_NAME_NITRATES                                                         :Nitrats
@@ -55,7 +54,7 @@ STR_CARGO_UNIT_FIBRES                                                           
 STR_CARGO_UNIT_FISH                                                             :{WEIGHT} de peix
 STR_CARGO_UNIT_FMSP                                                             :{SIGNED_WORD} caix{P 0 a es} de subministraments agrícoles
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} de fruita
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} de taulons
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} de taulons
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} de metall
 STR_CARGO_UNIT_MILK                                                             :{VOLUME} de llet
 STR_CARGO_UNIT_NITRATES                                                         :{WEIGHT} de nitrats
@@ -79,7 +78,7 @@ STR_CID_ENGINEERING_SUPPLIES                                                    
 STR_CID_FARM_SUPPLIES                                                           :{TINYFONT}SA
 STR_CID_FIBRES                                                                  :{TINYFONT}FV
 STR_CID_FISH                                                                    :{TINYFONT}PE
-STR_CID_LUMBER                                                                  :{TINYFONT}TA
+STR_CID_TIMBER                                                                  :{TINYFONT}TA
 STR_CID_METAL                                                                   :{TINYFONT}MT
 STR_CID_MILK                                                                    :{TINYFONT}LE
 STR_CID_NITRATES                                                                :{TINYFONT}NI
@@ -93,13 +92,16 @@ STR_CID_VEHICLE_PARTS                                                           
 STR_CID_WOOL                                                                    :{TINYFONT}LA
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS no està dissenyat per al paisatge de joguines
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS no està dissenyat per al paisatge de joguines
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :s'ha de situar sota l'estatge de les neus.
 STR_ERR_LOCATION_NOT_ON_WATER                                                   :s'ha de situar en terra ferma.
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :no es pot situar al desert.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :no es pot situar en terreny inclinat.
 STR_ERR_LOCATION_LIMIT_1_PER_TOWN                                               :només es permet una indústria d'aquest tipus a cada població.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: L’AXIS requereix l’OpenTTD 1.7.0 (r27769) o posterior.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Paràmetre incompatible: {ORANGE}El paràmetre 2 de CanSet ha de ser 0 per funcionar amb l’AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Paràmetre incompatible: {ORANGE}El paràmetre 2 de NA City Set ha de ser 0 per funcionar amb l’AXIS.
 
 STR_IND_ALUMINIUM_PLANT                                                         :{G=Femenin}Planta d'alumini
 STR_IND_ARABLE_FARM                                                             :{G=Femenin}Granja de conreu

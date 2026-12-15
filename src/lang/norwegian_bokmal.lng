@@ -3,14 +3,14 @@
 ##gender masculine feminine neuter
 ##case small
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industri Erstatnings-sett{}{BLACK}Bringes til deg av andythenorth, FooBar, planetmaker, Terkhen og Yexo, med hjelp fra mange andre. {SILVER}Se readme for mer informasjon, inkludert hvordan man bruker FIRS. {BLACK}Lisens: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Den offisielle etterfølgeren til XIS. Utformet av Emperor Jake, med grunnlag i arbeidet til andythenorth, FooBar, planetmaker, Terkhen, Yexo og mange andre. {SILVER}Se readme-filen for mer informasjon om AXIS. {BLACK}Lisens: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Største avstand for fiskebanker, oljeplattformer og mudderbanker fra kysten (i brikker).
-STR_PARAM_DESC_ECONOMIES                                                        :Hver økonomi tilbyr en ulik kombinasjon av varer og industrier.{}{}For spillere som ønsker et enklere spill, har {SILVER}basis{BLACK}økonomiene færre industrier og varer enn andre økonomier.{}{}Nettstedet for FIRS har detaljert informasjon om hver enkelt økonomi.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Som standard vil nye industrier åpne i løpet av spillet.{}{}Hvis {SILVER}Forhindre at industrier åpner{BLACK} er slått på, vil ikke nye industrier åpne i løpet av spillet, og spillere kan ikke finansiere eller prospektere nye industrier.
+STR_PARAM_DESC_ECONOMIES                                                        :Hver økonomi har sin egen kombinasjon av varer og industrier.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Denne innstillingen hindrer spillere i å finansiere ny industri eller lete etter forekomster.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Største avstand fra kysten for marine industrier (i brikker).
 STR_PARAM_NAME_ECONOMIES                                                        :Økonomi
-STR_PARAM_NAME_NO_OPENINGS                                                      :Forhindre at industrier åpner under spillet
+STR_PARAM_NAME_NO_OPENINGS                                                      :Forby finansiering av industri og leting etter forekomster
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Ingen begrensning
 
 STR_PARAM_NAME_PRIMARY_LEVEL1_REQUIREMENT                                       :Antall kasser utstyr for Forbedret primær produksjon (standard 16)
@@ -20,10 +20,8 @@ STR_PARAM_NAME_PRIMARY_LEVEL1_BONUS                                             
 STR_PARAM_NAME_PRIMARY_LEVEL2_BONUS                                             :Gung-ho primært produksjonsnivå (%)
 STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              :Produksjon ved gårder, gruver og lignende industrier når krav til utstyr er innfridd (som prosentandel av {SILVER}Normalt{BLACK} produksjonsnivå).
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Temperert basis
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Arktisk basis
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropisk basis
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                          :I et hett land
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Ekstrem klassisk
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropisk paradis
 STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Stålbyen
 
 STR_CARGO_NAME_ACID                                                             :Syre
@@ -49,7 +47,7 @@ STR_CARGO_NAME_FERTILISER                                                       
 STR_CARGO_NAME_FRUITS                                                           :Frukt
 STR_CARGO_NAME_KAOLIN                                                           :Kaolin
 STR_CARGO_NAME_LIMESTONE                                                        :Kalkstein
-STR_CARGO_NAME_LUMBER                                                           :Trelast
+STR_CARGO_NAME_TIMBER                                                           :Trelast
 STR_CARGO_NAME_METAL                                                            :Metall
 STR_CARGO_NAME_MILK                                                             :Melk
 STR_CARGO_NAME_MANGANESE                                                        :Mangan
@@ -103,7 +101,7 @@ STR_CARGO_UNIT_FMSP                                                             
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} frukt
 STR_CARGO_UNIT_KAOLIN                                                           :{WEIGHT} kaolin
 STR_CARGO_UNIT_LIMESTONE                                                        :{WEIGHT} kalkstein
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} trelast
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} trelast
 STR_CARGO_UNIT_LYE                                                              :{VOLUME} lut
 STR_CARGO_UNIT_MANGANESE                                                        :{WEIGHT} mangan
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} metall
@@ -158,7 +156,7 @@ STR_CID_FIBRES                                                                  
 STR_CID_FISH                                                                    :{TINYFONT}FI
 STR_CID_KAOLIN                                                                  :{TINYFONT}KA
 STR_CID_LIMESTONE                                                               :{TINYFONT}LS
-STR_CID_LUMBER                                                                  :{TINYFONT}LU
+STR_CID_TIMBER                                                                  :{TINYFONT}LU
 STR_CID_LYE                                                                     :{TINYFONT}LY
 STR_CID_MANGANESE                                                               :{TINYFONT}MN
 STR_CID_METAL                                                                   :{TINYFONT}MT
@@ -192,7 +190,7 @@ STR_CID_WOOL                                                                    
 STR_CID_ZINC                                                                    :{TINYFONT}ZN
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS er ikke laget for bruk i Lekeland
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS er ikke laget for bruk i Lekeland
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :må plasseres under snøgrensa.
 STR_ERR_LOCATION_NOT_BELOW_SNOWLINE                                             :må plasseres over snøgrensa.
@@ -200,6 +198,9 @@ STR_ERR_LOCATION_NOT_ON_WATER                                                   
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :kan ikke plasseres i ørken.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :kan ikke plasseres i bratte skråninger
 STR_ERR_LOCATION_LIMIT_1_PER_TOWN                                               :kun en industri av denne typen er tillatt pr. by.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS krever OpenTTD 1.7.0 (r27769) eller nyere.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Inkompatibel parameter: {ORANGE}Parameter 2 i CanSet må være 0 for at settet skal fungere med AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Inkompatibel parameter: {ORANGE}Parameter 2 i NA City Set må være 0 for at settet skal fungere med AXIS.
 
 STR_IND_ALUMINIUM_PLANT                                                         :{G=neuter}Aluminiumsverk
 STR_IND_AMMONIA_PLANT                                                           :{G=masculine}Ammoniakkfabrikk

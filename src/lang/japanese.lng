@@ -1,9 +1,16 @@
 ##grflangid 0x39
 ##plural 1
 
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}XISの正式な後継です。andythenorth、FooBar、planetmaker、Terkhen、Yexoをはじめとする多くの貢献者の成果を基に、Emperor Jakeが設計しました。 {SILVER}AXISの詳細はreadmeファイルを参照してください。 {BLACK}ライセンス: GPL v2.
 
+STR_PARAM_DESC_ECONOMIES                                                        :経済タイプごとに、貨物と産業の組み合わせが異なります。
+STR_PARAM_DESC_NO_OPENINGS                                                      :プレイヤーが産業に出資したり、資源を探査したりできなくなります。
+STR_PARAM_NAME_ECONOMIES                                                        :経済タイプ
+STR_PARAM_NAME_NO_OPENINGS                                                      :産業への出資と資源探査を禁止
 
-
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :エクストリーム・クラシック
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :トロピカル・パラダイス
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :鉄鋼都市
 
 STR_CARGO_NAME_ACID                                                             :硫酸
 STR_CARGO_NAME_ALCOHOL                                                          :酒
@@ -40,6 +47,9 @@ STR_CARGO_UNIT_ZINC                                                             
 
 
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :急斜面には設置できません
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXISにはOpenTTD 1.7.0（r27769）以降が必要です。
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}互換性のないパラメーター: {ORANGE}AXISと併用するには、CanSetのパラメーター2を0に設定してください。
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}互換性のないパラメーター: {ORANGE}AXISと併用するには、NA City Setのパラメーター2を0に設定してください。
 
 STR_IND_ARABLE_FARM                                                             :耕地
 STR_IND_BASIC_OXYGEN_FURNACE                                                    :転炉

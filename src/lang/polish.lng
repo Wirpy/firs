@@ -3,14 +3,14 @@
 ##gender m f n
 ##case b c d m n w
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industry Replacement Set{}{BLACK}Autorzy: andythenorth, FooBar, planetmaker, Terkhen, Yexo i inni. {SILVER}Więcej informacji w pliku readme. {BLACK}Licencja: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Oficjalny następca XIS. Zaprojektowany przez Emperor Jake’a na podstawie prac andythenorth, FooBar, planetmaker, Terkhen, Yexo i wielu innych osób. {SILVER}Więcej informacji o AXIS znajdziesz w pliku readme. {BLACK}Licencja: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maksymalna odległość od linii brzegowej dla łowisk, platform wiertniczych i pogłębiarek.
-STR_PARAM_DESC_ECONOMIES                                                        :Każda z dostępnych w FIRS ekonomii oferuje inną kombinację towarów i fabryk.{}{}Dla graczy preferujących proste zasady gry zalecany jest wybór ekonomii {SILVER}Zwykła. {BLACK}Zawiera ona mniej fabryk i towarów niż inne ekonomie FIRS.{}{}Strona internetowa FIRS zawiera szczegółowe informacje na temat każdej z ekonomii.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Domyślnie nowe przedsiębiorstwa powstają w trakcie gry.{}{}Jeśli parametr {SILVER}zapobiegaj powstawaniu przedsiębiorstw {BLACK}jest włączony to zakłady nie będą otwierane, a gracz nie będzie miał możliwości ich fundowania.
+STR_PARAM_DESC_ECONOMIES                                                        :Każda gospodarka oferuje inną kombinację ładunków i zakładów przemysłowych.
+STR_PARAM_DESC_NO_OPENINGS                                                      :To ustawienie uniemożliwia graczom finansowanie zakładów przemysłowych i poszukiwanie złóż.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maksymalny dystans przedsiębiorstw morskich od wybrzeża
 STR_PARAM_NAME_ECONOMIES                                                        :Ekonomia
-STR_PARAM_NAME_NO_OPENINGS                                                      :Zapobiegaj powstawaniu przedsiębiorstw
+STR_PARAM_NAME_NO_OPENINGS                                                      :Zablokuj finansowanie zakładów i poszukiwanie złóż
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :bez limitu
 
 STR_PARAM_NAME_PRIMARY_LEVEL1_REQUIREMENT                                       :Surowce potrzebne dla zwiększonej produkcji (domyślnie 16)
@@ -20,12 +20,9 @@ STR_PARAM_NAME_PRIMARY_LEVEL1_BONUS                                             
 STR_PARAM_NAME_PRIMARY_LEVEL2_BONUS                                             :Niewiarygodny poziom produkcji (%)
 STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              :Produkcja w gospodarstwach, kopalniach i podobnych zakładach kiedy wymagania dotyczące dostaw są spełnione (jako procent {SILVER}normalnego {BLACK}poziomu produkcji).
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Zwykła ekonomia dla klimatu umiarkowanego
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Zwykła ekonomia dla klimatu arktycznego
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Zwykła ekonomia dla klimatu tropikalnego
-# STR_PARAM_VALUE_ECONOMIES_BETTER_LIVING_THROUGH_CHEMISTRY                       :Better Living Through Chemistry  //unused in current version, not sure how to translate
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                      :W Gorącym Kraju
-STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Stalowa metropolia
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Ekstremalna klasyka
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropikalny raj
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Stalowe miasto
 
 STR_CARGO_NAME_ACID                                                             :{G=m}Kwas
 STR_CARGO_NAME_ACID.b                                                           :kwas
@@ -207,9 +204,9 @@ STR_CARGO_NAME_LIMESTONE.d                                                      
 STR_CARGO_NAME_LOGS                                                             :{G=n}Drewno
 STR_CARGO_NAME_LOGS.b                                                           :drewno
 STR_CARGO_NAME_LOGS.d                                                           :drewna
-STR_CARGO_NAME_LUMBER                                                           :{G=f}Deski
-STR_CARGO_NAME_LUMBER.b                                                         :deski
-STR_CARGO_NAME_LUMBER.d                                                         :desek
+STR_CARGO_NAME_TIMBER                                                           :{G=f}Deski
+STR_CARGO_NAME_TIMBER.b                                                         :deski
+STR_CARGO_NAME_TIMBER.d                                                         :desek
 # cargo uses Sodium Hydroxide (wodorotlenek sodu) as string as it's interchangeable with Lye (ług), but lye is convenient for filename / cargo label
 STR_CARGO_NAME_LYE                                                              :{G=m}Wodorotlenek sodu
 STR_CARGO_NAME_LYE.b                                                            :wodorotlenek sodu
@@ -466,7 +463,7 @@ STR_CARGO_UNIT_HYDROCHLORIC_ACID                                                
 STR_CARGO_UNIT_KAOLIN                                                           :{WEIGHT} kaolinitu
 STR_CARGO_UNIT_LIMESTONE                                                        :{WEIGHT} wapienia
 STR_CARGO_UNIT_LOGS                                                             :{WEIGHT} drewna
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} desek
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} desek
 # cargo uses Sodium Hydroxide (wodorotlenek sodu) as string as it's interchangeable with Lye (ług), but lye is convenient for filename / cargo label
 STR_CARGO_UNIT_LYE                                                              :{VOLUME} wodorotlenku sodu
 STR_CARGO_UNIT_MANGANESE                                                        :{WEIGHT} manganu
@@ -566,7 +563,7 @@ STR_CID_HYDROCHLORIC_ACID                                                       
 STR_CID_KAOLIN                                                                  :{TINYFONT}KA
 STR_CID_LIMESTONE                                                               :{TINYFONT}WP
 STR_CID_LOGS                                                                    :{TINYFONT}DW
-STR_CID_LUMBER                                                                  :{TINYFONT}DS
+STR_CID_TIMBER                                                                  :{TINYFONT}DS
 # cargo uses Sodium Hydroxide (wodorotlenek sodu) as string as it's interchangeable with Lye (ług), but lye is convenient for filename / cargo label
 STR_CID_LYE                                                                     :{TINYFONT}WS
 STR_CID_MANGANESE                                                               :{TINYFONT}MN
@@ -623,11 +620,11 @@ STR_CID_YARN                                                                    
 STR_CID_ZINC                                                                    :{TINYFONT}ZN
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS nie został zaprojektowany do użycia z klimatem zabawkowym
-STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: FIRS wymaga OpenTTD w wersji przynajmniej 1.7.0 (rewizja 27769 i kolejne)
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS nie został zaprojektowany do użycia z klimatem zabawkowym
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS wymaga OpenTTD w wersji 1.7.0 (r27769) lub nowszej.
 STR_ERR_INCOMPATIBLE_SET                                                        :{ORANGE}E01: {YELLOW}Niekompatybilny NewGRF: {ORANGE}{STRING}
-STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Niekompatybilny parametr: {ORANGE}CanSet parametr 2 musi być ustawiony na 0 aby działać z FIRS.
-STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Niekompatybilny parametr: {ORANGE}NA City Set parametr 2 musi być ustawiony na 0 aby działać z FIRS.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Niezgodny parametr: {ORANGE}Parametr 2 zestawu CanSet musi mieć wartość 0, aby działał z AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Niezgodny parametr: {ORANGE}Parametr 2 zestawu NA City Set musi mieć wartość 0, aby działał z AXIS.
 STR_ERR_INCOMPATIBLE_SET_TTRS_VERSION                                           :{ORANGE}E04: {YELLOW}Niekompatybilna wersja: {ORANGE}Total Town Replacement Set musi być w wersji 3.11 lub nowszej.
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :musi być ustawione poniżej linii śniegu.

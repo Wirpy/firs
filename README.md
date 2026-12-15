@@ -18,7 +18,7 @@ For networks with several suppliers and customers, we recommend JGR’s Patch Pa
 
 ## 2.0 Economies
 
-Choose one of three complete economies in the AXIS NewGRF parameters before starting a game. Other options are marked INCOMPLETE and may have gaps in their production chains.
+Choose one of three economies in the AXIS NewGRF parameters before starting a game.
 
 **Extreme Classic** builds on the original XIS economy. It combines farming, mining and manufacturing on any type of map.
 
@@ -53,7 +53,7 @@ Translations are welcome. Compare your language file in [src/lang](src/lang) wit
 
 ## 4.0 Developer notices
 
-Each complete AXIS economy uses all 64 cargo slots. Avoid combining AXIS with other NewGRFs that define cargos. Use four-character cargo labels when checking vehicle compatibility.
+Each AXIS economy uses all 64 cargo slots. Avoid combining AXIS with other NewGRFs that define cargos. Use four-character cargo labels when checking vehicle compatibility.
 
 As of version 2.3.0, AXIS uses the FRAX cargo classes.
 

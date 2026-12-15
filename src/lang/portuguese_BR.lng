@@ -2,21 +2,20 @@
 ##plural 2
 ##gender m f
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industrial Replacement Set{}{BLACK}Trazido a você por andythenorth, FooBar, planetmaker, Terkhen and Yexo, com a ajuda de muitos outros. {SILVER}Veja o arquivo readme para mais informações, incluindo como usar o FIRS. {BLACK}Licença: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}O sucessor oficial do XIS. Criado por Emperor Jake com base no trabalho de andythenorth, FooBar, planetmaker, Terkhen, Yexo e muitos outros. {SILVER}Consulte o arquivo readme para saber mais sobre o AXIS. {BLACK}Licença: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :A distância máxima da costa de zonas de pesca, plataformas de petróleo e campos de dragagem em blocos.
-STR_PARAM_DESC_ECONOMIES                                                        :Cada economia fornece uma combinação diferente de cargas e indústrias.{}{}Para os jogadores que querem uma jogabilidade simples, economias 'Básica' contém menos indústrias e cargas do que outras economias da FIRS.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Por padrão, novas indústrias abrirão durante o jogo.{}{}Se 'impedir abertura' estiver habilitado, indústrias não abrirão durante o jogo e os jogadores não serão capazes de fundar ou prospectar indústrias.
+STR_PARAM_DESC_ECONOMIES                                                        :Cada economia oferece uma combinação diferente de cargas e indústrias.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Esta opção impede que os jogadores financiem indústrias ou façam prospecção.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Distância máxima costeira das indústrias marinhas em blocos
 STR_PARAM_NAME_ECONOMIES                                                        :Economia
-STR_PARAM_NAME_NO_OPENINGS                                                      :Impedir abertura de indústrias durante o jogo
+STR_PARAM_NAME_NO_OPENINGS                                                      :Proibir o financiamento de indústrias e a prospecção
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Sem limite
 
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Economia Básica Clima Temperado
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Economia Básica Clima Ártico
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Economia Básica Clima Tropical
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                          :Coração das Trevas
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Clássico extremo
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Paraíso tropical
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Cidade do aço
 
 STR_CARGO_NAME_ALCOHOL                                                          :Álcool
 STR_CARGO_NAME_BAUXITE                                                          :Bauxita
@@ -29,7 +28,7 @@ STR_CARGO_NAME_FIBRES                                                           
 STR_CARGO_NAME_FISH                                                             :Peixe
 STR_CARGO_NAME_FARM_SUPPLIES                                                    :Fertilizantes
 STR_CARGO_NAME_FRUITS                                                           :Frutas
-STR_CARGO_NAME_LUMBER                                                           :Madeira
+STR_CARGO_NAME_TIMBER                                                           :Madeira
 STR_CARGO_NAME_METAL                                                            :Metal
 STR_CARGO_NAME_MILK                                                             :Leite
 STR_CARGO_NAME_PETROL                                                           :Gasolina
@@ -51,7 +50,7 @@ STR_CARGO_UNIT_FIBRES                                                           
 STR_CARGO_UNIT_FISH                                                             :{WEIGHT} de peixe
 STR_CARGO_UNIT_FMSP                                                             :{SIGNED_WORD} caixa{P 0 "" s} de fertilizante
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} de fruta
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} de madeira
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} de madeira
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} de metal
 STR_CARGO_UNIT_MILK                                                             :{VOLUME} de leite
 STR_CARGO_UNIT_PETROL                                                           :{VOLUME} de gasolina
@@ -72,7 +71,7 @@ STR_CID_ENGINEERING_SUPPLIES                                                    
 STR_CID_FARM_SUPPLIES                                                           :{TINYFONT}FE
 STR_CID_FIBRES                                                                  :{TINYFONT}FV
 STR_CID_FISH                                                                    :{TINYFONT}PX
-STR_CID_LUMBER                                                                  :{TINYFONT}MA
+STR_CID_TIMBER                                                                  :{TINYFONT}MA
 STR_CID_METAL                                                                   :{TINYFONT}MT
 STR_CID_MILK                                                                    :{TINYFONT}LE
 STR_CID_PETROL                                                                  :{TINYFONT}GA
@@ -84,13 +83,16 @@ STR_CID_SUGAR_BEET                                                              
 STR_CID_WOOL                                                                    :{TINYFONT}LÃ
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS não se destina a ser usado no clima Toyland
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS não se destina a ser usado no clima Toyland
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :deve ser colocado abaixo do nível da neve.
 STR_ERR_LOCATION_NOT_ON_WATER                                                   :deve ser colocado em terra seca.
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :deve ser colocado no deserto.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :não pode ser colocado em encostas íngremes.
 STR_ERR_LOCATION_LIMIT_1_PER_TOWN                                               :Apenas uma indústria deste tipo permitida por cidade.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: O AXIS requer o OpenTTD 1.7.0 (r27769) ou posterior.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Parâmetro incompatível: {ORANGE}O parâmetro 2 do CanSet deve ser definido como 0 para funcionar com o AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Parâmetro incompatível: {ORANGE}O parâmetro 2 do NA City Set deve ser definido como 0 para funcionar com o AXIS.
 
 STR_IND_ALUMINIUM_PLANT                                                         :Fábrica de Alumínio
 STR_IND_ARABLE_FARM                                                             :Plantação

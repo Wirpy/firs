@@ -1,14 +1,14 @@
 ##grflangid 0x35
 ##plural 0
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industry Replacement Set{}{BLACK}Tekijät: andythenorth, FooBar, planetmaker, Terkhen and Yexo sekä kaikki muut apuna olleet. {SILVER}Lisätietoja, mukaan lukien käyttöoppaan, löydät readme-tiedostosta. {BLACK}Lisenssi: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}XIS:n virallinen seuraaja. Suunnittelija on Emperor Jake, ja pohjana on andythenorthin, FooBarin, planetmakerin, Terkhenin, Yexon ja monien muiden työ. {SILVER}Lisätietoja AXISista on readme-tiedostossa. {BLACK}Lisenssi: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Kalastus- ja ruoppausalueiden sekä öljylauttojen etäisyys rannasta ruutuina.
-STR_PARAM_DESC_ECONOMIES                                                        :Jokainen talousvaihtoehto mahdollistaa erilaisen yhdistelmän rahteja ja teollisuuksia.{}{}Yksinkertaisesta pelityylistä pitävien kannattaa kokeilla {SILVER}pelkistettyjä {BLACK}talouksia, joissa on vähemmän teollisuustyyppejä ja rahteja verrattuna muihin FIRS:in talouksiin.{}{}FIRS:in kotisivu antaa tarkempaa tietoa erilaisista talouksista.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Oletuksena uusia teollisuuslaitoksia avautuu pelin aikana.{}{}{SILVER}Avautumisen eston{BLACK} ollessa käytössä ensisijaisia teollisuuslaitoksia ei avaudu pelin aikana, eivätkä pelaajat voi rahoittaa niitä.
+STR_PARAM_DESC_ECONOMIES                                                        :Jokainen talous tarjoaa erilaisen yhdistelmän rahteja ja teollisuutta.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Tämä asetus estää pelaajia rahoittamasta teollisuutta tai etsimästä esiintymiä.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Meriteollisuuden vähimmäismatka rantaan, ruutuina
 STR_PARAM_NAME_ECONOMIES                                                        :Talous
-STR_PARAM_NAME_NO_OPENINGS                                                      :Estä teollisuuslaitosten avaaminen pelin aikana
+STR_PARAM_NAME_NO_OPENINGS                                                      :Estä teollisuuden rahoittaminen ja esiintymien etsintä
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Ei rajaa
 
 STR_PARAM_NAME_PRIMARY_LEVEL1_REQUIREMENT                                       :Toimita laatikoita vaadittuna tehostettuun alkutuotantoon (oletus 16)
@@ -18,11 +18,9 @@ STR_PARAM_NAME_PRIMARY_LEVEL1_BONUS                                             
 STR_PARAM_NAME_PRIMARY_LEVEL2_BONUS                                             :Lietsottu alkutuotannon taso (%)
 STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              :Tuotanto maatiloilla, kaivoksissa ja vastaavissa teollisuuslaitoksissa kun toimitusvaatimukset ovat saavutettu (prosentteina {SILVER}normaalista {BLACK}tuotantotasosta).
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Lauhkea ilmasto, pelkistetty
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Pohjoinen ilmasto, pelkistetty
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Trooppinen, pelkistetty
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                          :Kuumassa maassa
-STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Teräskylä
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Äärimmäinen klassikko
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Trooppinen paratiisi
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Teräskaupunki
 
 STR_CARGO_NAME_ALCOHOL                                                          :Alkoholi
 STR_CARGO_NAME_BAUXITE                                                          :Bauksiitti
@@ -45,7 +43,7 @@ STR_CARGO_NAME_FERTILISER                                                       
 STR_CARGO_NAME_FRUITS                                                           :Hedelmät
 STR_CARGO_NAME_KAOLIN                                                           :Kaoliini
 STR_CARGO_NAME_LIMESTONE                                                        :Kalkkikivi
-STR_CARGO_NAME_LUMBER                                                           :Puutavara
+STR_CARGO_NAME_TIMBER                                                           :Puutavara
 STR_CARGO_NAME_METAL                                                            :Metalli
 STR_CARGO_NAME_MILK                                                             :Maito
 STR_CARGO_NAME_MANGANESE                                                        :Mangaani
@@ -97,7 +95,7 @@ STR_CARGO_UNIT_FMSP                                                             
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} hedelmiä
 STR_CARGO_UNIT_KAOLIN                                                           :{WEIGHT} kaoliinia
 STR_CARGO_UNIT_LIMESTONE                                                        :{WEIGHT} kalkkikiveä
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} puutavaraa
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} puutavaraa
 STR_CARGO_UNIT_MANGANESE                                                        :{WEIGHT} mangaania
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} metallia
 STR_CARGO_UNIT_MILK                                                             :{VOLUME} maitoa
@@ -149,7 +147,7 @@ STR_CID_FIBRES                                                                  
 STR_CID_FISH                                                                    :{TINYFONT}KL
 STR_CID_KAOLIN                                                                  :{TINYFONT}KA
 STR_CID_LIMESTONE                                                               :{TINYFONT}KK
-STR_CID_LUMBER                                                                  :{TINYFONT}PT
+STR_CID_TIMBER                                                                  :{TINYFONT}PT
 STR_CID_MANGANESE                                                               :{TINYFONT}MN
 STR_CID_METAL                                                                   :{TINYFONT}ML
 STR_CID_MILK                                                                    :{TINYFONT}MA
@@ -182,7 +180,7 @@ STR_CID_WOOL                                                                    
 STR_CID_ZINC                                                                    :{TINYFONT}SI
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS:iä ei ole suunniteltu toimivaksi Lelumaassa
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS:iä ei ole suunniteltu toimivaksi Lelumaassa
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :sijoitettava lumirajan alapuolelle.
 STR_ERR_LOCATION_NOT_BELOW_SNOWLINE                                             :sijoitettava lumirajan yläpuolelle.
@@ -190,6 +188,9 @@ STR_ERR_LOCATION_NOT_ON_WATER                                                   
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :ei voida sijoittaa aavikolle.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :ei voida sijoittaa jyrkkiin rinteisiin.
 STR_ERR_LOCATION_LIMIT_1_PER_TOWN                                               :yhtä kaupunkia kohden sallitaan vain yksi tämän tyypin teollisuus.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS vaatii OpenTTD-version 1.7.0 (r27769) tai uudemman.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Yhteensopimaton parametri: {ORANGE}Aseta paketin CanSet parametrin 2 arvoksi 0, jotta se toimii AXISin kanssa.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Yhteensopimaton parametri: {ORANGE}Aseta paketin NA City Set parametrin 2 arvoksi 0, jotta se toimii AXISin kanssa.
 
 STR_IND_ALUMINIUM_PLANT                                                         :Alumiinitehdas
 STR_IND_AMMONIA_PLANT                                                           :Ammoniakkitehdas

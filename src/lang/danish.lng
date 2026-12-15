@@ -1,21 +1,20 @@
 ##grflangid 0x2d
 ##plural 0
 
-STR_GRF_DESC                                                                    :{ORANGE}FIRS Industry Replacement Set{}{BLACK}Bragt til dig af andythenorth, FooBar, planetmaker, Terkhen og Yexo, med hjælp fra mange andre. {SILVER}Se "readme"-filen for mere information, inklusiv hvordan man anvender FIRS. {BLACK}Licens: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Den officielle efterfølger til XIS. Designet af Emperor Jake med udgangspunkt i arbejde af andythenorth, FooBar, planetmaker, Terkhen, Yexo og mange andre. {SILVER}Læs readme-filen for at få mere at vide om AXIS. {BLACK}Licens: GPL v2.
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maksimal afstand mellem fiskeområder, boreplatforme og uddybningssteder og kysten i felter.
-STR_PARAM_DESC_ECONOMIES                                                        :Hver økonomi har sin egen kombination af godstyper og industrier.{}{}"Basis" økonomien indeholder færre industrier og godstyper end andre FIRS økonomier, og er velegnet for nye spillere, eller spillere der ønsker et mere simpelt gameplay.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Som standard vil nye FIRS-industrier åbne i løbet af spillet.{}{}hvis 'Forhindre industrier i at åbne under spillet' er slået til, vil industrier ikke åbne i løbet af spillet, og spillere vil heller ikke kunne bygge nye industrier.
+STR_PARAM_DESC_ECONOMIES                                                        :Hver økonomi har sin egen kombination af godstyper og industrier.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Denne indstilling forhindrer spillere i at finansiere industrier eller lede efter forekomster.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maksimal afstand mellem kysten og marine industrier, i felter
 STR_PARAM_NAME_ECONOMIES                                                        :Økonomi
-STR_PARAM_NAME_NO_OPENINGS                                                      :Forhindre industrier i at åbne under spillet
+STR_PARAM_NAME_NO_OPENINGS                                                      :Forbyd finansiering af industrier og efterforskning af forekomster
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Ingen begrænsning
 
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Tempereret basis
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Subarktisk basis
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Subtropisk basis
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                          :Heart of Darkness
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Ekstrem klassisk
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Tropisk paradis
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Stålbyen
 
 STR_CARGO_NAME_ALCOHOL                                                          :Alkohol
 STR_CARGO_NAME_BAUXITE                                                          :Bauxit
@@ -28,7 +27,7 @@ STR_CARGO_NAME_FIBRES                                                           
 STR_CARGO_NAME_FISH                                                             :Fisk
 STR_CARGO_NAME_FARM_SUPPLIES                                                    :Landbrugsmaterialer
 STR_CARGO_NAME_FRUITS                                                           :Frugt
-STR_CARGO_NAME_LUMBER                                                           :Tømmer
+STR_CARGO_NAME_TIMBER                                                           :Tømmer
 STR_CARGO_NAME_METAL                                                            :Metal
 STR_CARGO_NAME_MILK                                                             :Mælk
 STR_CARGO_NAME_PETROL                                                           :Benzin
@@ -50,7 +49,7 @@ STR_CARGO_UNIT_FIBRES                                                           
 STR_CARGO_UNIT_FISH                                                             :{WEIGHT} fisk
 STR_CARGO_UNIT_FMSP                                                             :{SIGNED_WORD} kasse{P 0 "" er} landbrugsmaterialer
 STR_CARGO_UNIT_FRUITS                                                           :{WEIGHT} frugt
-STR_CARGO_UNIT_LUMBER                                                           :{WEIGHT} tømmer
+STR_CARGO_UNIT_TIMBER                                                           :{WEIGHT} tømmer
 STR_CARGO_UNIT_METAL                                                            :{WEIGHT} metal
 STR_CARGO_UNIT_MILK                                                             :{VOLUME} mælk
 STR_CARGO_UNIT_PETROL                                                           :{VOLUME} benzin
@@ -71,7 +70,7 @@ STR_CID_ENGINEERING_SUPPLIES                                                    
 STR_CID_FARM_SUPPLIES                                                           :{TINYFONT}LM
 STR_CID_FIBRES                                                                  :{TINYFONT}PF
 STR_CID_FISH                                                                    :{TINYFONT}FI
-STR_CID_LUMBER                                                                  :{TINYFONT}TØ
+STR_CID_TIMBER                                                                  :{TINYFONT}TØ
 STR_CID_METAL                                                                   :{TINYFONT}MT
 STR_CID_MILK                                                                    :{TINYFONT}MK
 STR_CID_PETROL                                                                  :{TINYFONT}BZ
@@ -83,13 +82,16 @@ STR_CID_SUGAR_BEET                                                              
 STR_CID_WOOL                                                                    :{TINYFONT}UL
 
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS er ikke designet til anvendelse i "legetøjs" (Toyland) landskab.
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS er ikke designet til anvendelse i "legetøjs" (Toyland) landskab.
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :skal være placeret over snelinjen.
 STR_ERR_LOCATION_NOT_ON_WATER                                                   :skal være placeret på land.
 STR_ERR_LOCATION_NOT_IN_DESERT                                                  :må ikke placeres i ørkenen.
 STR_ERR_LOCATION_NOT_ON_STEEP_SLOPE                                             :kan ikke placeres på skrå felter.
 STR_ERR_LOCATION_LIMIT_1_PER_TOWN                                               :kun en industri af denne type tilladt pr. by.
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS kræver OpenTTD 1.7.0 (r27769) eller nyere.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Inkompatibel parameter: {ORANGE}Parameter 2 i CanSet skal være 0 for at fungere med AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Inkompatibel parameter: {ORANGE}Parameter 2 i NA City Set skal være 0 for at fungere med AXIS.
 
 STR_IND_ALUMINIUM_PLANT                                                         :Aluminiumsværk
 STR_IND_ARABLE_FARM                                                             :Jordbrugsgård

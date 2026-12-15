@@ -3,14 +3,14 @@
 ##gender m f
 ##case fp fs mp ms
 
-STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Il successore ufficiale di XIS. Progettato da Emperor Jake, basato sul codice FIRS 4 di andythenorth, FooBar, planetmaker, Terkhen e Yexo, con l'aiuto di molti altri. {SILVER}Per ulteriori informazioni, incluso l'uso di AXIS, consultare il file readme. {BLACK}Licenza: GPL v2.
+STR_GRF_DESC                                                                    :{ORANGE}AXIS: Another Xtreme Industry Set{}{BLACK}Il successore ufficiale di XIS. Progettato da Emperor Jake sulla base del lavoro di andythenorth, FooBar, planetmaker, Terkhen, Yexo e molti altri. {SILVER}Consulta il file readme per maggiori informazioni su AXIS. {BLACK}Licenza: GPL v2.
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Distanza massima, in caselle, di zone di pesca, piattaforme petrolifere e siti di dragaggio dalla costa.
-STR_PARAM_DESC_ECONOMIES                                                        :Ogni economia offre una combinazione diversa di merci e industrie.{}{}Un'economia di {SILVER}base {BLACK} è semplificata comprendendo meno industrie e merci rispetto ad altre economie di FIRS.{}{}Sul sito web di FIRS si trovano informazioni dettagliate su ogni economia.
-STR_PARAM_DESC_NO_OPENINGS                                                      :Di default durante il gioco si apriranno nuove industrie.{}{}Se {SILVER}impedire l'apertura {BLACK} è attivata, le industrie non verranno generate durante il gioco e non si potranno finanziare o fare prospezioni per l'apertura di nuove industrie.
+STR_PARAM_DESC_ECONOMIES                                                        :Ogni economia offre una combinazione diversa di merci e industrie.
+STR_PARAM_DESC_NO_OPENINGS                                                      :Questa impostazione impedisce ai giocatori di finanziare nuove industrie o di effettuare prospezioni.
 STR_PARAM_DESC_NO_SPAWNING                                                      :Di default, non vengono generate nuove industrie durante la partita.{}{}Attivando {SILVER}consentire l'apertura {BLACK}, le industrie verranno generate randomicamente durante la partita. La quantità è determinata dall'impostazione della densità delle industrie.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Distanza massima dalla costa, in caselle, delle industrie marine
 STR_PARAM_NAME_ECONOMIES                                                        :Economia
-STR_PARAM_NAME_NO_OPENINGS                                                      :Impedire l'apertura, la generazione o la prospezione di nuove industrie durante il gioco
+STR_PARAM_NAME_NO_OPENINGS                                                      :Vieta il finanziamento delle industrie e la prospezione
 STR_PARAM_NAME_NO_SPAWNING                                                      :Consentire l'apertura, la generazione o la prospezione di nuove industrie durante il gioco
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :Illimitata
 
@@ -24,13 +24,9 @@ STR_PARAM_DESC_PRIMARY_LEVEL_BONUS                                              
 STR_PARAM_NAME_EXPERIMENTAL_FEATURES                                            :Abilita funzionalità sperimentali
 STR_PARAM_DESC_EXPERIMENTAL_FEATURES                                            :Attiva o disattiva le funzionalità sperimentali.
 
-STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Classico INCOMPLETO
-STR_PARAM_VALUE_ECONOMIES_BASIC_ARCTIC                                          :Boreale INCOMPLETO
-STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Paradiso tropicale (di base)
-STR_PARAM_VALUE_ECONOMIES_TROPICAL_PARADISE                                     :Paradiso tropicale
-STR_PARAM_VALUE_ECONOMIES_BETTER_LIVING_THROUGH_CHEMISTRY                       :Vivere meglio grazie alla chimica INCOMPLETO
-STR_PARAM_VALUE_ECONOMIES_IN_A_HOT_COUNTRY                                      :In un paese caldo INCOMPLETO
-STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Città di acciaio
+STR_PARAM_VALUE_ECONOMIES_BASIC_TEMPERATE                                       :Classico estremo
+STR_PARAM_VALUE_ECONOMIES_BASIC_TROPIC                                          :Paradiso tropicale
+STR_PARAM_VALUE_ECONOMIES_STEELTOWN                                             :Città dell’acciaio
 
 STR_CARGO_SUBTYPE_DISPLAY_CARGO_SUPPLIED_FLAG                                   : {BLACK}(consegnato)
 STR_EXTRA_TEXT_SECONDARY_NON_COMBINATORY                                        :{BLACK}Raggiunge il massimo tasso di produzione se {WHITE}una qualsiasi {BLACK}delle merci richieste viene consegnata.
@@ -407,11 +403,11 @@ STR_CID_WOOL                                                                    
 STR_CID_YARN                                                                    :{TINYFONT}FILA
 STR_CID_ZINC                                                                    :{TINYFONT}ZNCO
 
-STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}FIRS non funziona con Toyland
-STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: FIRS richiede OpenTTD 1.7.0 (o per quelli che usano una trunk build r27769)
+STR_ERR_CLIMATE_TOYLAND                                                         :{ORANGE}AXIS non funziona con Toyland
+STR_ERR_OPENTTD_VERSION                                                         :{ORANGE}E00: AXIS richiede OpenTTD 1.7.0 (r27769) o successivo.
 STR_ERR_INCOMPATIBLE_SET                                                        :{ORANGE}E01: {YELLOW}Set incompatibile: {ORANGE}{STRING}
-STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Parametro incompatibile: {ORANGE}CanSet parameter 2 deve essere 0 per funzionare con FIRS.
-STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Parametro incompatibile: {ORANGE}NA City Set parameter 2 deve essere 0 per funzionare con FIRS.
+STR_ERR_INCOMPATIBLE_PARAM_CANSET                                               :{ORANGE}E02: {YELLOW}Parametro incompatibile: {ORANGE}Il parametro 2 di CanSet deve essere 0 per funzionare con AXIS.
+STR_ERR_INCOMPATIBLE_PARAM_CITYSET                                              :{ORANGE}E02: {YELLOW}Parametro incompatibile: {ORANGE}Il parametro 2 di NA City Set deve essere 0 per funzionare con AXIS.
 STR_ERR_INCOMPATIBLE_SET_TTRS_VERSION                                           :{ORANGE}E04: {YELLOW}Versione incompatibile: {ORANGE}Total Town Replacement Set deve essere versione 3.11 o superiori.
 
 STR_ERR_LOCATION_NOT_ABOVE_SNOWLINE                                             :deve stare più in basso delle nevi perenni.
