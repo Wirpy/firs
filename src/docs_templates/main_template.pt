@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090f16">
     <title>${metadata['pages'][doc_name]} | AXIS · Another Xtreme Industry Set</title>
     <link rel="stylesheet" href="static/css/bootstrap.min.css">
     <link rel="stylesheet" href="static/css/style.css?v=${metadata['css_version']}">
@@ -16,30 +17,33 @@
     </tal:sort>
 </head>
 <body id="top">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="masthead">
+        <img class="factory-scene" src="static/img/axis-industry.webp" alt="">
+        <a class="wordmark" href="get_started.html" aria-label="AXIS manual home">
+            <img src="static/img/axis-neon.png" alt="AXIS" width="628" height="210">
+            <span>Another Xtreme Industry Set</span>
+        </a>
+    </header>
     <nav aria-label="Manual">
         <div class="container axis-nav">
-            <a class="brand" href="get_started.html">AXIS</a>
             <tal:pages repeat="page metadata['pages']">
-                <a class="${doc_helper.get_active_nav(doc_name, page)}" href="${page}.html">${metadata['pages'][page]}</a>
+                <a href="${page}.html" tal:attributes="aria-current 'page' if doc_name == page else None">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path tal:condition="page == 'get_started'" d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/>
+                        <path tal:condition="page == 'economies'" d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+                        <path tal:condition="page == 'cargos'" d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13"/>
+                        <path tal:condition="page == 'industries'" d="M2 21V4h4l1 9 7-5v5l8-5v13zM6 17h2m3 0h2m3 0h2"/>
+                        <path tal:condition="page == 'code_reference'" d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>
+                        <path tal:condition="page == 'changelog'" d="M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v5l4 2"/>
+                        <path tal:condition="page == 'translations'" d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20"/>
+                    </svg>
+                    ${metadata['pages'][page]}
+                </a>
             </tal:pages>
         </div>
     </nav>
-    <header>
-        <div class="container">
-            <div>
-                <strong>Another Xtreme Industry Set</strong>
-                <div>AXIS manual for OpenTTD</div>
-            </div>
-            <div class="skyline">
-                <tal:images repeat="industry doc_helper.banner_industries()">
-                    <a href="industries.html#${industry.id}">
-                        <img src="static/img/industries/${industry.id}.png" alt="${doc_helper.get_industry_name(industry)}">
-                    </a>
-                </tal:images>
-            </div>
-        </div>
-    </header>
-    <main class="container">
+    <main class="container ${doc_name}" id="content">
         <metal:block define-slot="body" />
     </main>
     <footer>

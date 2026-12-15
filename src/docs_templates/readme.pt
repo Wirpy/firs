@@ -5,8 +5,7 @@ Repository revision ${git_info.get_revision()}
 
 Choose Extreme Classic, Steel City or Tropical Paradise in the AXIS
 NewGRF parameters before starting a game. Each uses all 64 cargo slots.
-Remove any other NewGRF that defines cargos. The other economies are
-marked INCOMPLETE and may have missing production chains.
+Remove any other NewGRF that defines cargos.
 
 Open index.html in the generated docs folder to read the manual.
 Source and build instructions are available at ${metadata['repo_url']}.
@@ -32,4 +31,5 @@ Some assets which are optional for producing the grf use free software licenses 
 Copying, redistribution or modification of these assets must be compliant with their respective licenses.
 
 Bootstrap is licensed under the MIT License.
-Font Awesome fonts are licensed under the SIL Open Font License.
+Font Awesome and Fira Sans Condensed are licensed under the SIL Open Font License.
+The manual includes the Fira Sans licence in html/static/fonts/FiraSans-LICENSE.txt.

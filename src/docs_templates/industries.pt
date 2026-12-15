@@ -7,7 +7,7 @@
                 <h1>Industries (${len(registered_industries)})</h1>
             </div>
             <div class="col-xs-12 col-sm-7">
-                <div class="text-right" style="margin-top:22px;">
+                <div class="text-right">
                     <label for="jumpmenu">Jump to industry:</label>
                     <select id="jumpmenu" name="jumpmenu" onchange="location.hash = this.value">
                         <option value="#">Choose industry...</option>

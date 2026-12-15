@@ -1,27 +1,36 @@
 <tal:main_template metal:use-macro="load: main_template.pt">
 <div metal:fill-slot="body">
     <h1>Get started with AXIS</h1>
-    <p class="lead">AXIS replaces OpenTTD’s industries and cargos. Choose an economy to decide which raw materials, factories and customers your network will connect.</p>
+    <p class="lead">AXIS replaces OpenTTD’s industries and cargos. Choose an economy, then connect raw materials, factories and customers across your map.</p>
+
+    <h2 id="choose-economy">Choose an economy</h2>
+    <div class="economy-grid">
+        <tal:economies repeat="economy registered_economies">
+            <a class="economy ${doc_helper.get_economy_name_char_safe(economy)}"
+               tal:condition="doc_helper.is_complete(economy)"
+               href="economies.html#${doc_helper.get_economy_name_char_safe(economy)}">
+                <div class="scene" tal:define="image doc_helper.economy_image(economy)">
+                    <img tal:condition="image" src="static/img/industries/${image}.png" alt="" width="400" height="221">
+                </div>
+                <div class="overview">
+                    <h3>${doc_helper.get_economy_name(economy)}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+                    </h3>
+                    <p class="counts">${len(economy_schemas[economy].enabled_industries)} industries · ${len(economy_schemas[economy].enabled_cargos)} cargos</p>
+                    <p>${doc_helper.get_economy_extra_info(economy)}</p>
+                </div>
+            </a>
+        </tal:economies>
+    </div>
+    <p>Compare the <a href="economies.html">cargos and industries in each economy</a> before starting a game.</p>
 
     <h2 id="setup">Start a new game</h2>
     <ol>
         <li>Find <strong>AXIS</strong> in OpenTTD’s online content browser, or <a href="code_reference.html#compiling">build the GRF from source</a> and place <code>axis.grf</code> in your <code>newgrf</code> folder.</li>
-        <li>Open <strong>NewGRF Settings</strong> and add AXIS to the active list. Each complete economy uses all 64 cargo slots. Remove other sets that define cargos and check the <a href="code_reference.html#incompatible-grfs">incompatible NewGRFs</a>.</li>
+        <li>Open <strong>NewGRF Settings</strong> and add AXIS to the active list. Each economy uses all 64 cargo slots. Remove other sets that define cargos and check the <a href="code_reference.html#incompatible-grfs">incompatible NewGRFs</a>.</li>
         <li>Select AXIS, open its parameters and choose one <strong>Economy</strong>. Apply the changes before generating the map.</li>
     </ol>
     <p>A compatible vehicle set gives you more transport options. Recent OpenTTD versions can also use the default vehicles. Check which wagons can carry or refit to each cargo before buying them.</p>
-
-    <h2 id="choose-economy">Choose an economy</h2>
-    <div class="row">
-        <tal:economies repeat="economy registered_economies">
-            <div class="col-sm-4" tal:condition="doc_helper.is_complete(economy)">
-                <h3><a href="economies.html#${doc_helper.get_economy_name_char_safe(economy)}">${doc_helper.get_economy_name(economy)}</a></h3>
-                <p class="counts">${len(economy_schemas[economy].enabled_industries)} industries · ${len(economy_schemas[economy].enabled_cargos)} cargos</p>
-                <p>${doc_helper.get_economy_extra_info(economy)}</p>
-            </div>
-        </tal:economies>
-    </div>
-    <p>The <a href="economies.html">economy lists</a> also show unfinished options marked INCOMPLETE. Some supply chains in those options have gaps.</p>
 
     <h2 id="gameplay">Plan a route</h2>
     <p>In Extreme Classic, a <a href="industries.html#farm">Mixed Farm</a> produces <a href="cargos.html#grain">Grain</a> and <a href="cargos.html#livestock">Livestock</a>.

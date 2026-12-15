@@ -82,9 +82,16 @@ class DocHelper(object):
     def has_image(self, industry):
         return (Path(images_dir_dst) / "industries" / (industry.id + ".png")).is_file()
 
-    def banner_industries(self):
-        featured = {"blast_furnace", "farm", "fishing_harbour", "oil_refinery", "port"}
-        return [i for i in registered_industries if i.id in featured and self.has_image(i)]
+    def economy_image(self, economy):
+        examples = {
+            "BASIC_TEMPERATE": "oil_refinery",
+            "STEELTOWN": "blast_furnace",
+            "BASIC_TROPIC": "fruit_plantation",
+        }
+        for industry in economy_schemas[economy]["enabled_industries"]:
+            if industry.id == examples.get(economy.id) and self.has_image(industry):
+                return industry.id
+        return None
 
     def is_complete(self, economy):
         return not self.get_economy_name(economy).startswith("INCOMPLETE ")
@@ -280,9 +287,6 @@ class DocHelper(object):
 
     def get_cargoflow_supply_cargos(self):
         return ["farm_supplies", "engineering_supplies"]
-
-    def get_active_nav(self, doc_name, nav_link):
-        return ("", "active")[doc_name == nav_link]
 
 
 def render_docs(doc_list, file_type, use_markdown=False, source_is_repo_root=False):

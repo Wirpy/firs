@@ -7,7 +7,7 @@
                 <h1>Cargos (${len(registered_cargos)})</h1>
             </div>
             <div class="col-xs-12 col-sm-7">
-                <div class="text-right" style="margin-top:22px;">
+                <div class="text-right">
                     <label for="jumpmenu">Jump to cargo:</label>
                     <select id="jumpmenu" name="jumpmenu" onchange="location.hash = this.value">
                         <option value="#">Choose cargo...</option>
