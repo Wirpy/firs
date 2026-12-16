@@ -1,6 +1,7 @@
 print("[RENDER DOCS] render docs")
 
 from collections import Counter
+from html import unescape
 from hashlib import sha256
 from pathlib import Path
 
@@ -13,7 +14,6 @@ from time import time
 
 import markdown
 from PIL import Image
-import colorsys
 
 import utils as utils
 import global_constants as global_constants
@@ -51,6 +51,9 @@ base_lang_strings = utils.parse_base_lang()
 # Documentation links are independent of the metadata compiled into the game.
 metadata = {
     "css_version": sha256((Path(static_dir_dst) / "css/style.css").read_bytes()).hexdigest()[:12],
+    "flow_version": sha256((Path(static_dir_dst) / "js/cargoflow.js").read_bytes()).hexdigest()[:12],
+    "directory_version": sha256((Path(static_dir_dst) / "js/directory.js").read_bytes()).hexdigest()[:12],
+    "flow_css_version": sha256((Path(static_dir_dst) / "css/cargoflow_styles.css").read_bytes()).hexdigest()[:12],
     "repo_url": "https://github.com/EmperorJake/AXIS",
     "pages": {
         "get_started": "Get started",
@@ -241,50 +244,44 @@ class DocHelper(object):
     def get_industry_colour(self, industry):
         return palette[int(industry.get_property("map_colour", None))]
 
-    def get_cargo_colour_as_hex_triple_with_hash(self, cargo, economy):
-        colour_as_rgb = palette[int(cargo.get_cargo_colour(economy))]
-        result = [
-            i
-            for i in colorsys.rgb_to_hsv(
-                colour_as_rgb[0], colour_as_rgb[1], colour_as_rgb[2]
-            )
-        ]
-        # darken colours that are too light
-        result[2] = result[2] / 255 if (result[2] / 255) < 0.66 else 0.66
-        # saturate colours that are unsaturated
-        result[1] = result[1] * 2 if result[1] < 0.3 else result[1]
-        result = ",".join([str(i) for i in result])
-        return result
-
-    def unpack_cargoflow_node_name(self, node):
-        # there are some known exceptions for special nodes which are maintained as a manual list
-        if node in [
-            "T_town_industries",
-            "T_towns_alcohol",
-            "T_towns_food",
-            "T_towns_goods",
-            "T_towns_vehicles",
-            "N_force_rank",
-        ]:
-            return node
-        # then check cargos and industries
-        for cargo in registered_cargos:
-            if cargo.id == node:
-                return "C_" + node
-        for industry in registered_industries:
-            if industry.id == node:
-                return "I_" + node
-        # fail if the node can't be unpacked
-        raise Exception(
-            "Unknown cargoflow node passed to doc_helper.unpack_cargoflow_node_name: "
-            + node
-        )
-
-    def get_cargoflow_banned_cargos(self):
-        return ["mail", "passengers"]
-
-    def get_cargoflow_supply_cargos(self):
-        return ["farm_supplies", "engineering_supplies"]
+    def economy_flow(self, economy):
+        """Use the same economy-specific definitions as the reference tables."""
+        schema = economy_schemas[economy]
+        cargos = []
+        industries = []
+        edges = []
+        for cargo in schema["enabled_cargos"]:
+            key = "c-" + cargo.id
+            href = "cargos.html#" + cargo.id
+            town = cargo.id in ("passengers", "mail")
+            if town:
+                edges.extend([("town", key, href), (key, "town", href)])
+            cargos.append({
+                "key": key, "name": self.get_cargo_name(cargo), "href": href,
+                "label": cargo.cargo_label, "town": town,
+                "x": 20 + 40 * cargo.icon_indices[0], "y": 20 + 40 * cargo.icon_indices[1],
+            })
+        for industry in schema["enabled_industries"]:
+            key = "i-" + industry.id
+            inputs = self.cargos_accepted_by_industry(industry, economy)
+            outputs = self.cargos_produced_by_industry(industry, economy)
+            edges.extend(("c-" + c.id, key, "cargos.html#" + c.id) for c in inputs)
+            edges.extend((key, "c-" + c.id, "cargos.html#" + c.id) for c in outputs)
+            industries.append({
+                "key": key, "name": self.get_industry_name(industry, economy),
+                "href": "industries.html#" + industry.id,
+                "src": metadata["previews"][industry.id]["src"],
+                "inputs": " ".join("c-" + c.id for c in inputs),
+                "outputs": " ".join("c-" + c.id for c in outputs),
+            })
+        for items in (cargos, industries):
+            items.sort(key=lambda item: item["name"].casefold())
+        # Choose an illustrative starting point without prescribing any connections.
+        examples = {"BASIC_TEMPERATE": "grain", "STEELTOWN": "coke", "BASIC_TROPIC": "fruits"}
+        start = "c-" + examples.get(economy.id, "")
+        if start not in {item["key"] for item in cargos}:
+            start = cargos[0]["key"]
+        return {"cargos": cargos, "industries": industries, "edges": edges, "start": start}
 
 
 def render_docs(doc_list, file_type, use_markdown=False, source_is_repo_root=False):
@@ -330,8 +327,6 @@ def render_docs(doc_list, file_type, use_markdown=False, source_is_repo_root=Fal
             )
         if file_type == "html":
             subdir = "html"
-        elif file_type == "css":
-            subdir = os.path.join("html", "static", "css")
         else:
             subdir = ""
         # save the results of templating
@@ -378,8 +373,15 @@ def main():
     txt_docs = ["readme"]
     license_docs = ["license"]
     markdown_docs = ["changelog"]
-    # graph_docs = ["cargoflow"] # nerfed off
-    stylesheets = ["cargoflow_styles"]
+    helper = DocHelper()
+    for economy, schema in economy_schemas.items():
+        schema["flow"] = helper.economy_flow(economy)
+        dot = docs_templates["cargoflow.pt"](
+            name=helper.get_economy_name(economy), flow=schema["flow"]
+        )
+        filename = helper.get_economy_name_char_safe(economy) + ".dot"
+        dot = "\n".join(line for line in unescape(dot).splitlines() if line.strip())
+        (Path(docs_output_path) / "html" / filename).write_text(dot + "\n", encoding="utf-8")
 
     render_docs(html_docs, "html")
     render_docs(txt_docs, "txt")
@@ -391,22 +393,6 @@ def main():
     # just render the markdown docs twice to get txt and html versions, simples no?
     render_docs(markdown_docs, "txt")
     render_docs(markdown_docs, "html", use_markdown=True)
-    # render_docs(graph_docs, "dotall") # nerfed off
-    render_docs(stylesheets, "css")
-
-    # cargoflow wrappers are just different enough to not fit generic render_docs() case without making it painfully convoluted
-    """ # nerfed off
-    for economy in registered_economies:
-        template = docs_templates["cargoflow_wrapper.pt"]
-        result = template(economy=economy, doc_helper=DocHelper())
-        doc_name = "cargoflow_" + DocHelper().get_economy_name_char_safe(economy)
-        doc_file = codecs.open(
-            os.path.join(docs_output_path, "html", doc_name + ".html"), "w", "utf8"
-        )
-        doc_file.write(result)
-        doc_file.close()
-    """
-    # eh, how long does this take anyway?
     print(format((time() - start), ".2f") + "s")
 
 

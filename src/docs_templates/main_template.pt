@@ -8,6 +8,7 @@
     <title>${metadata['pages'][doc_name]} | AXIS · Another Xtreme Industry Set</title>
     <link rel="stylesheet" href="static/css/bootstrap.min.css">
     <link rel="stylesheet" href="static/css/style.css?v=${metadata['css_version']}">
+    <link tal:condition="doc_name == 'economies'" rel="stylesheet" href="static/css/cargoflow_styles.css?v=${metadata['flow_css_version']}">
     <tal:sort condition="doc_name == 'code_reference'">
         <script src="static/js/jquery-1.9.1.min.js"></script>
         <script src="static/js/jquery.tablesorter.min.js"></script>

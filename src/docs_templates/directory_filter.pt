@@ -1,0 +1,9 @@
+<tal:filter metal:define-macro="directory_filter">
+    <div class="economy-filter" role="group" aria-label="Filter by economy" hidden="hidden">
+        <button type="button" data-filter="" aria-pressed="true">All economies</button>
+        <button type="button" tal:repeat="economy registered_economies"
+                data-filter="${doc_helper.get_economy_name_char_safe(economy)}"
+                aria-pressed="false">${doc_helper.get_economy_name(economy)}</button>
+    </div>
+    <script defer="defer" src="static/js/directory.js?v=${metadata['directory_version']}"></script>
+</tal:filter>

@@ -1,7 +1,9 @@
 """Offline checks for the generated AXIS manual. Run with make check-docs."""
 
 import re
+import sys
 import unittest
+from contextlib import redirect_stdout
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
@@ -19,12 +21,21 @@ class Page(HTMLParser):
         self.options = []
         self.links = []
         self.entries = []
+        self.filters = {}
+        self.economy_rows = {}
+        self.flow_items = {}
         self.text = path.read_text(encoding="utf-8")
         self.feed(self.text)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "li" and "data-key" in attrs:
+            self.flow_items[attrs["id"]] = attrs
+        if tag == "button" and "data-filter" in attrs:
+            self.filters[attrs["data-filter"]] = attrs["aria-pressed"]
+        if tag == "tr" and "data-economy" in attrs:
+            self.economy_rows.setdefault(attrs["data-economy"], []).append(self.entries[-1])
         if "id" in attrs:
             self.ids.append(attrs["id"])
             if "row" in attrs.get("class", "").split():
@@ -62,7 +73,7 @@ class ManualTests(unittest.TestCase):
         reference = self.pages[DOCS / "html/code_reference.html"]
         for kind in ("cargos", "industries"):
             page = self.pages[DOCS / "html" / (kind + ".html")]
-            count = int(re.search(r"<h1>\w+ \((\d+)\)</h1>", page.text)[1])
+            count = int(re.search(r'<span id="entry-count">(\d+)</span>', page.text)[1])
             self.assertEqual(len(page.entries), count)
             self.assertCountEqual(page.options, page.entries)
             for entry in page.entries:
@@ -70,6 +81,17 @@ class ManualTests(unittest.TestCase):
         self.assertTrue({"lumber", "timber"} <= set(self.pages[DOCS / "html/cargos.html"].ids))
         self.assertIn("<code>CC_", reference.text)
         self.assertNotRegex(reference.text, r'<td class="text">\s*</td>')
+
+    def test_directory_filters(self):
+        economies = self.pages[DOCS / "html/economies.html"]
+        for directory, prefix in (("cargos", "c-"), ("industries", "i-")):
+            page = self.pages[DOCS / "html" / (directory + ".html")]
+            self.assertEqual(page.filters, {"": "true", **dict.fromkeys(economies.entries, "false")})
+            self.assertEqual(set(page.economy_rows), set(economies.entries))
+            for slug in economies.entries:
+                start = slug + "--" + prefix
+                expected = [key[len(start):] for key in economies.flow_items if key.startswith(start)]
+                self.assertCountEqual(page.economy_rows[slug], expected, (directory, slug))
 
     def test_industry_previews(self):
         directory = DOCS / "html/static/img/industries"
@@ -90,11 +112,50 @@ class ManualTests(unittest.TestCase):
         self.assertEqual(self.pages[DOCS / "html/economies.html"].entries, expected)
         for name in ("get_started", "cargos", "industries"):
             page = self.pages[DOCS / "html" / (name + ".html")]
-            targets = {link.partition("#")[2] for link in page.links
+            targets = {link.partition("#")[2].partition("--")[0] for link in page.links
                        if link.startswith("economies.html#")}
             self.assertEqual(targets, set(expected), name)
         for name in ("html/get_started.html", "html/economies.html", "readme.txt"):
             self.assertNotIn("incomplete", (DOCS / name).read_text(encoding="utf-8").lower(), name)
+
+    def test_economy_flows(self):
+        # Load the game definitions independently of the docs renderer.
+        sys.path.insert(0, str(DOCS.parent / "src"))
+        try:
+            with redirect_stdout(None):
+                import firs
+        finally:
+            sys.path.pop(0)
+        page = self.pages[DOCS / "html/economies.html"]
+        self.assertEqual(len(page.entries), len(firs.registered_economies))
+        for slug, economy in zip(page.entries, firs.registered_economies):
+            with self.subTest(economy=slug):
+                cargos = {c.cargo_label: "c-" + c.id for c in firs.registered_cargos
+                          if c.id in economy.cargo_ids}
+                industries = {"i-" + i.id: i for i in firs.registered_industries
+                              if i.economy_variations[economy.id].enabled}
+                nodes = set(cargos.values()) | set(industries)
+                rows = {row["data-key"]: row for id_, row in page.flow_items.items()
+                        if id_.startswith(slug + "--")}
+                self.assertEqual(set(rows), nodes)
+                edges = []
+                for key, industry in industries.items():
+                    inputs = [cargos[c] for c in industry.get_accept_cargo_types(economy)
+                              if c in cargos]
+                    outputs = [cargos[c] for c, _ in industry.get_prod_cargo_types(economy)
+                               if c in cargos]
+                    self.assertCountEqual(rows[key]["data-inputs"].split(), inputs, key)
+                    self.assertCountEqual(rows[key]["data-outputs"].split(), outputs, key)
+                    edges.extend((c, key) for c in inputs)
+                    edges.extend((key, c) for c in outputs)
+                town = {"c-mail", "c-passengers"} & nodes
+                self.assertEqual({k for k, r in rows.items() if r.get("data-town")}, town)
+                for key in town:
+                    edges.extend([("town", key), (key, "town")])
+                dot = (DOCS / "html" / (slug + ".dot")).read_text(encoding="utf-8")
+                self.assertCountEqual(re.findall(r'"([^"]+)" \[label=', dot), nodes | {"town"})
+                self.assertCountEqual(re.findall(r'"([^"]+)" -> "([^"]+)"', dot), edges)
+                self.assertNotIn("&amp;", dot)
 
     def test_content(self):
         for path in [*self.pages, DOCS / "readme.txt", DOCS / "changelog.txt"]:

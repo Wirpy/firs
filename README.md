@@ -62,6 +62,12 @@ python3 bin/import-opengfx2 /path/to/ogfx21_base_8.grf
 make check-docs
 ```
 
+### Economy flows
+
+`make html_docs` generates the economy lists, routes and Graphviz `.dot` downloads from each economy's enabled cargos and industries. The [interactive diagram](src/docs_templates/html/static/js/cargoflow.js) reads the lists directly and uses the bundled Dagre library for the network layout. It runs offline without a web server or Graphviz.
+
+Select a cargo or industry to follow its connections. **All flows** groups routes by cargo. **Network** shows the whole economy and lets you pan, zoom or locate an item using the menu. Use the arrows marked ↗ to open the reference pages.
+
 ### Translations
 
 Translations are welcome. Compare your language file in [src/lang](src/lang) with [english.lng](src/lang/english.lng) and keep the string identifiers and formatting codes intact.
