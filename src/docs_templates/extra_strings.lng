@@ -47,9 +47,9 @@ STR_CARGO_NAME_STEEL_WIRE_ROPE        :Steel Wire Rope
 STR_CARGO_NAME_TYRE_CORD              :Tyre Cord
 STR_CARGO_NAME_WELDING_CONSUMABLES    :Welding Consumables
 
-ECONOMY_INFO_BASIC_TEMPERATE          :A broad mix of farming, mining and manufacturing. Start with a grain route or build a network that supplies vehicle factories.
-ECONOMY_INFO_STEELTOWN                :Follow iron ore and coal through steelmaking, then supply specialist factories with metal parts, chemicals and plastics.
-ECONOMY_INFO_BASIC_TROPIC             :Connect plantations, mines and food processors to manufacturers and ports. Designed for tropical and subtropical regions.
+ECONOMY_INFO_BASIC_TEMPERATE          :A broad mix of farming, mining and manufacturing. The successor to the original XIS economy.
+ECONOMY_INFO_STEELTOWN                :Heavy steelmaking industry, supplemented by petrochemicals and  specialist factories. Based on FIRS Steeltown.
+ECONOMY_INFO_BASIC_TROPIC             :Connect plantations, mines and food processors to manufacturers and ports. Best used with tropical climate maps.
 ECONOMY_INFO_BASIC_ARCTIC             :An unfinished northern economy with forestry, paper production and mineral extraction.
 ECONOMY_INFO_BETTER_LIVING_THROUGH_CHEMISTRY :An unfinished industrial economy centred on chemicals, fertiliser and plastics.
 ECONOMY_INFO_IN_A_HOT_COUNTRY         :An unfinished tropical economy with coffee, cassava, maize and diamonds.

@@ -142,7 +142,7 @@ make</pre>
                 <tal:incompatible repeat="incompatible_grf incompatible_grfs">
                     <tr>
                         <td>
-                            ${doc_helper.incompatible_name(incompatible_grf)}
+                            ${incompatible_grf.grfname}
                         </td>
                         <td>
                             ${incompatible_grf.grfid}

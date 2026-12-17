@@ -127,10 +127,6 @@ class DocHelper(object):
         classes = cargo.cargo_classes.partition("(")[2].rstrip(")")
         return [name.strip() for name in classes.split(",")]
 
-    def incompatible_name(self, grf):
-        # Retain the IDs of incompatible predecessor versions in the reference.
-        return grf.grfname.replace("FIRS v", "Industry Replacement Set v")
-
     def get_industry_name(self, industry, economy=None):
         # industries don't store the name directly as a python attr, but in lang - so look it up in base_lang using string id
         name = industry.get_property("name", economy)

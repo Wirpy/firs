@@ -157,11 +157,16 @@ class ManualTests(unittest.TestCase):
                 self.assertCountEqual(re.findall(r'"([^"]+)" -> "([^"]+)"', dot), edges)
                 self.assertNotIn("&amp;", dot)
 
+    def test_firs_versions(self):
+        reference = (DOCS / "html/code_reference.html").read_text(encoding="utf-8")
+        for version in range(1, 6):
+            self.assertIn(f"FIRS v{version}", reference)
+
     def test_content(self):
         for path in [*self.pages, DOCS / "readme.txt", DOCS / "changelog.txt"]:
             text = path.read_text(encoding="utf-8")
             self.assertIn("AXIS", text, path)
-            self.assertNotRegex(text, r"(?i)\bfirs\b|NO[ _]NAME|\$\{|\b(?:TTD_)?STR_\w+", path)
+            self.assertNotRegex(text, r"(?i)\bfirs\b(?! (?:Steeltown|v\d+)\b)|NO[ _]NAME|\$\{|\b(?:TTD_)?STR_\w+", path)
 
 
 if __name__ == "__main__":
