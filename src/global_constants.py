@@ -133,6 +133,7 @@ industry_numeric_ids = dict(
 # Definition of industry tile numeric IDs
 # tiles 0-xxx currently vacant
 tile_numeric_ids = dict(
+    seaweed_farm_tile_2=71,
     copper_mine_tile_1=72,
     copper_mine_tile_2=73,
     copper_mine_tile_3=74,

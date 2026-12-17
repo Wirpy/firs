@@ -1,4 +1,4 @@
-"""Shared layouts for the fish farm and salt evaporator."""
+"""Shared layouts for the fish farm, seaweed farm and salt evaporator."""
 
 # Each row has a fixed x and increasing y. Keep the two station tiles (D) at the
 # same x and consecutive y coordinates so OpenTTD creates the dock.
