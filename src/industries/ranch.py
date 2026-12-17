@@ -2,6 +2,7 @@ from industry import IndustryPrimaryOrganic, TileLocationChecks
 
 industry = IndustryPrimaryOrganic(
     id="ranch",
+    plant_fields=True,
     prod_cargo_types_with_multipliers=[("LVST", 14), ("WOOL", 13)],
     prob_in_game="4",
     prob_map_gen="11",

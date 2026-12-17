@@ -5,10 +5,12 @@ STR_GRF_DESC                                                                    
 
 STR_PARAM_DESC_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maximum distance of fishing grounds, oil rigs and dredging sites from the coast in tiles.
 STR_PARAM_DESC_ECONOMIES                                                        :Each economy provides a different combination of cargos and industries.{}{}For players who want simple gameplay, {SILVER}Basic {BLACK}economies contain fewer industries and cargos than other FIRS economies.{}{}The FIRS website provides detailed information about each economy.
+STR_PARAM_DESC_FARM_FIELDS                                                      :Arable, Cotton, Dairy, Mixed and Sheep Farms plant fields when built and periodically during the game. Turn this off to decorate the land around farms yourself.
 STR_PARAM_DESC_NO_OPENINGS                                                      :This parameter prevents the player from being able to fund or prospect for industries.
 STR_PARAM_DESC_NO_SPAWNING                                                      :By default, new industries will not spawn randomly during the game.{}{}If {SILVER}allow spawning {BLACK}is turned on, industries will spawn randomly over the course of the game. The amount is determined by the industry density setting.
 STR_PARAM_NAME_COAST_DISTANCE_MARINE_INDUSTRY                                   :Maximum coastal distance of marine industries in tiles
 STR_PARAM_NAME_ECONOMIES                                                        :Economy
+STR_PARAM_NAME_FARM_FIELDS                                                      :Allow farms to plant fields
 STR_PARAM_NAME_NO_OPENINGS                                                      :Forbid funding or prospecting industries
 STR_PARAM_NAME_NO_SPAWNING                                                      :Allow industries spawning during gameplay
 STR_PARAM_VALUE_SECONDARY_NEVER_CLOSE_0                                         :No limit

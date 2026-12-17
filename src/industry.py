@@ -1135,6 +1135,7 @@ class IndustryProperties(object):
         self.fund_cost_multiplier = kwargs.get("fund_cost_multiplier", None)
         self.remove_cost_multiplier = kwargs.get("remove_cost_multiplier", "0")
         self._special_flags = kwargs.get("special_flags", [])
+        self.plant_fields = kwargs.get("plant_fields", False)
         # not nml properties
         self.accept_cargo_types = kwargs.get("accept_cargo_types", None)
         self.accept_cargos_with_input_ratios = kwargs.get(
@@ -1500,7 +1501,13 @@ class Industry(object):
     def special_flags(self):
         flags = ["IND_FLAG_LONG_CARGO_TYPE_LISTS"]
         flags.extend(self.get_property("_special_flags", None))
-        return "bitmask(" + ",".join(flags) + ")"
+        result = "bitmask(" + ",".join(flags) + ")"
+        if self.get_property("plant_fields", None):
+            result += (
+                " | (enable_farm_fields ? bitmask(IND_FLAG_PLANT_FIELDS_WHEN_BUILT, "
+                "IND_FLAG_PLANT_FIELDS_PERIODICALLY) : 0)"
+            )
+        return result
 
     @property
     def basic_needs_and_luxuries_score(self):

@@ -77,6 +77,14 @@ grf {
 			};
 		}
 	}
+	param 10 {
+		enable_farm_fields {
+			name: string(STR_PARAM_NAME_FARM_FIELDS);
+			desc: string(STR_PARAM_DESC_FARM_FIELDS);
+			type: bool;
+			def_value: 1;
+		}
+	}
 }
 
 basecost {

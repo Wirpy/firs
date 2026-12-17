@@ -2,6 +2,7 @@ from industry import IndustryPrimaryOrganic, TileLocationChecks
 
 industry = IndustryPrimaryOrganic(
     id="farm",
+    plant_fields=True,
     prod_cargo_types_with_multipliers=[
         ("GRAI", 14),
         ("LVST", 13),
